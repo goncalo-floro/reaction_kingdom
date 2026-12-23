@@ -1,24 +1,9 @@
-# Usando Nginx Alpine para servir os ficheiros estáticos
 FROM nginx:alpine
 
-# Instalar ferramentas úteis para desenvolvimento
-RUN apk add --no-cache \
-    curl \
-    vim \
-    bash
-
-# Copiar configuração personalizada do Nginx
 COPY nginx.conf /etc/nginx/nginx.conf
+COPY src/public /usr/share/nginx/html
 
-# Criar diretório para os ficheiros estáticos
-WORKDIR /usr/share/nginx/html
+EXPOSE 80
 
-# Expor portas
-EXPOSE 80 443
-
-# Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost/ || exit 1
-
-# Comando para iniciar o Nginx
-CMD ["nginx", "-g", "daemon off;"]
+  CMD wget -q --spider http://127.0.0.1/ || exit 1

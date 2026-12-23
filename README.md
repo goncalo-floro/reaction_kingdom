@@ -1,29 +1,50 @@
 # Reaction Kingdom
 
-É um jogo de reflexos e raciocínio rápido.  
-O objetivo é responder corretamente a cada ronda no menor tempo possível.
+Jogo medieval de reflexos e raciocínio rápido. O objetivo é responder corretamente a cada ronda no menor tempo possível.
 
-Jogo já está disponível em https://reaction-kingdom.netlify.app
+**Joga em https://reaction-kingdom.netlify.app**
 
-### Modos de Jogo
+## Modos de jogo
 
-- **Single Player** – 10 rondas.
-- **Split Screen** – Dois jogadores no mesmo computador, cada um com os seus controles.
+- **Single Player:** 10 rondas contra o relógio. Os teus 5 melhores tempos ficam guardados no browser.
+- **Split Screen:** dois jogadores no mesmo computador, cada um com as suas teclas.
+
+| Personagem | Sozinho e Jogador 1 | Jogador 2 |
+|---|---|---|
+| Rei | A | ← |
+| Princesa | S | ↑ |
+| Bruxa | D | → |
+| Lobo | W | ↓ |
+| Aldeão | Espaço | Enter |
 
 ## Como correr
 
-1. **Clonar o repositório**
-   ```bash
-   git clone https://github.com/goncalo-floro/reaction_kingdom.git
-   cd reaction_kingdom
+O jogo é HTML, CSS e JavaScript, sem build. Podes abrir `src/public/index.html` no browser ou usar o Docker:
 
-2. **Iniciar o servidor**
-    ```bash
-    docker-compose up -d
+```bash
+git clone https://github.com/goncalo-floro/reaction_kingdom.git
+cd reaction_kingdom
+docker compose up -d
+```
 
-3. **Aceder ao jogo**
-    - Abre o browser em http://localhost:5500
+Depois abre http://localhost:5500. Para parar: `docker compose down`.
 
-4. **Para parar o servidor**
-    ```bash
-    docker-compose down
+## Estrutura
+
+```
+src/public/
+  *.html          páginas
+  css/style.css   estilo de todo o jogo
+  js/game.js      regras e motor, partilhados pelos dois modos
+  js/*.js         o que é próprio de cada página
+  assets/         personagens, cenário e música
+tests/            testes das regras
+```
+
+## Testes
+
+```bash
+npm test
+```
+
+Os tipos de letra Cinzel e Alegreya usam a licença SIL OFL (em `src/public/fonts/`).

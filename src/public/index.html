@@ -2,74 +2,48 @@
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reaction Kingdom - Menu</title>
-    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reaction Kingdom</title>
+    <meta name="description" content="Jogo medieval de reflexos e raciocínio rápido, para um ou dois jogadores.">
+    <meta name="theme-color" content="#f7f0d9">
+    <link rel="icon" href="assets/rei/rei.png">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header carregado automaticamente -->
-        <div id="header"></div>
-        
-        <main class="main-content">
-            <div class="play-section">
-                
-                <!-- 2 CAIXAS IGUAIS ÀS OUTRAS PÁGINAS -->
-                <div class="game-modes">
-                    <!-- CAIXA 1: COMEÇAR A JOGAR -->
-                    <div class="mode-card">
-                        <div class="mode-header">
-                            <h3 class="mode-title">Começar a Jogar</h3>
-                        </div>
-                        <div class="mode-description">
-                            <p>Testa os teus reflexos e raciocínio num jogo medieval de reação rápida.</p>
-                            <ul class="mode-features">
-                                <li>10 rondas cronometradas</li>
-                                <li>2 regras diferentes</li>
-                                <li>Apenas tempo total conta</li>
-                                <li>Cooldown de 3s após erro</li>
-                            </ul>
-                        </div>
-                        <div class="mode-actions">
-                            <a href="play.html" class="btn btn-primary btn-block">
-                                Iniciar Jogo
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- CAIXA 2: INSTRUÇÕES -->
-                    <div class="mode-card">
-                        <div class="mode-header">
-                            <h3 class="mode-title">Instruções</h3>
-                        </div>
-                        <div class="mode-description">
-                            <p>Aprende as regras e estratégias para teres o melhor tempo possível.</p>
-                            <ul class="mode-features">
-                                <li>Regra 1: Igualdade</li>
-                                <li>Regra 2: Exclusão</li>
-                                <li>Exemplos práticos</li>
-                                <li>Controles e dicas</li>
-                            </ul>
-                        </div>
-                        <div class="mode-actions">
-                            <a href="instructions.html" class="btn btn-primary btn-block">
-                                Ver Instruções
-                            </a>
-                        </div>
+    <div class="page">
+        <header class="site-header">
+            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <nav aria-label="Principal">
+                <a href="index.html" aria-current="page">Menu</a>
+                <a href="instructions.html">Instruções</a>
+                <a href="play.html">Jogar</a>
+            </nav>
+            <button type="button" class="music" data-music></button>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="stage">
+                    <img src="assets/rei/rei.png" alt="Rei">
+                    <img src="assets/princesa/princesa.png" alt="Princesa">
+                    <img src="assets/bruxa/bruxa.png" alt="Bruxa">
+                    <img src="assets/lobo/lobo.png" alt="Lobo">
+                    <img src="assets/aldeao/aldeao.png" alt="Aldeão">
+                </div>
+                <div class="hero-text">
+                    <h1>Reaction Kingdom</h1>
+                    <p>Dez rondas, duas regras e um relógio que não para. Quão rápido consegues responder?</p>
+                    <div class="actions">
+                        <a class="btn main" href="play.html">Jogar</a>
+                        <a class="btn" href="instructions.html">Aprender as regras</a>
                     </div>
                 </div>
-            </div>
+            </section>
         </main>
-        
-        <footer class="footer">
-            <div class="footer-bottom">
-                <p>© 2024 Reaction Kingdom - Tudo se resume ao tempo</p>
-            </div>
-        </footer>
+
+        <footer class="site-footer">Tudo se resume ao tempo</footer>
     </div>
-    
-    <!-- Header será carregado por app.js -->
-    <script src="app.js"></script>
-    <script src="music.js"></script>
+
+    <script src="js/music.js"></script>
 </body>
 </html>

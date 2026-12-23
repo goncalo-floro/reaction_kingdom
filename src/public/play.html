@@ -2,403 +2,89 @@
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reaction Kingdom - Jogar</title>
-    <link rel="stylesheet" href="play.css">
-    <style>
-        /* CAIXA DE CONTROLES */
-        .controls-title {
-            text-align: center;
-            font-size: 1.8rem;
-            color: var(--color-text-medium);
-            margin-bottom: var(--space-xl);
-            font-weight: 600;
-            padding-bottom: var(--space-md);
-            border-bottom: 2px solid var(--border-color);
-        }
-        
-        .controls-line {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
-        
-        .player-line {
-            display: flex;
-            align-items: center;
-            gap: var(--space-lg);
-            padding: var(--space-md);
-        }
-        
-        .player-label {
-            min-width: 120px;
-            text-align: center;
-            padding: var(--space-sm);
-        }
-        
-        .player-label h4 {
-            font-size: 1.3rem;
-            color: var(--color-text-medium);
-            margin: 0;
-            font-weight: 600;
-        }
-        
-        .player-label p {
-            font-size: 0.9rem;
-            color: var(--color-text-light);
-            margin: 4px 0 0 0;
-        }
-        
-        .controls-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-md);
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-        }
-        
-        .control-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: var(--space-sm);
-            border-radius: 8px;
-            background: var(--color-bg-main);
-            transition: transform 0.2s, box-shadow 0.2s;
-            min-width: 100px;
-        }
-        
-        .control-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-        }
-        
-        .control-character img {
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            margin-bottom: var(--space-xs);
-            transition: transform 0.3s ease;
-        }
-        
-        .control-item:hover .control-character img {
-            transform: scale(1.05);
-        }
-        
-        .key {
-            display: inline-block;
-            background: var(--color-bg-secondary);
-            border: 2px solid var(--color-text-dark);
-            border-radius: 6px;
-            padding: 6px 10px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: var(--color-text-dark);
-            min-width: 40px;
-            text-align: center;
-            margin-bottom: 4px;
-        }
-        
-        .control-label {
-            font-size: 0.8rem;
-            color: var(--color-text-dark);
-            font-weight: 600;
-        }
-        
-        /* DIVISÓRIA ENTRE JOGADORES */
-        .player-divider {
-            height: 2px;
-            background: var(--border-color);
-            margin: var(--space-sm) 0;
-            opacity: 0.5;
-        }
-        
-        /* RESPONSIVIDADE */
-        @media (max-width: 768px) {
-            .player-line {
-                flex-direction: column;
-                gap: var(--space-md);
-            }
-            
-            .player-label {
-                min-width: 100%;
-            }
-            
-            .controls-items {
-                gap: var(--space-sm);
-            }
-            
-            .control-item {
-                min-width: 90px;
-            }
-            
-            .control-character img {
-                width: 70px;
-                height: 70px;
-            }
-            
-            .key {
-                min-width: 35px;
-                padding: 5px 8px;
-                font-size: 0.8rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .controls-title {
-                font-size: 1.5rem;
-            }
-            
-            .control-item {
-                min-width: 80px;
-            }
-            
-            .control-character img {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .player-label h4 {
-                font-size: 1.1rem;
-            }
-            
-            .controls-items {
-                gap: var(--space-xs);
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jogar - Reaction Kingdom</title>
+    <meta name="description" content="Escolhe entre Single Player e Split Screen.">
+    <meta name="theme-color" content="#f7f0d9">
+    <link rel="icon" href="assets/rei/rei.png">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header carregado automaticamente -->
-        <div id="header"></div>
-        
-        <main class="main-content">
-            <div class="play-section">
-                <h2 class="section-title">Selecionar Modo de Jogo</h2>
-                
-                <div class="game-modes">
-                    <!-- SINGLE PLAYER -->
-                    <div class="mode-card">
-                        <div class="mode-header">
-                            <h3 class="mode-title">Single Player</h3>
-                            <span class="mode-badge">Disponível</span>
-                        </div>
-                        <div class="mode-description">
-                            <p>Jogue sozinho e melhore os seus tempos de reação.</p>
-                            <ul class="mode-features">
-                                <li>10 rondas por jogo</li>
-                                <li>2 regras diferentes</li>
-                                <li>Ranking pessoal</li>
-                                <li>Sem necessidade de internet</li>
-                            </ul>
-                        </div>
-                        <div class="mode-actions">
-                            <button class="btn btn-primary btn-block" onclick="window.location.href='singleplayer.html'">
-                                Iniciar Single Player
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- MULTIPLAYER ONLINE -->
-                    <div class="mode-card">
-                        <div class="mode-header">
-                            <h3 class="mode-title">Multiplayer Online</h3>
-                            <span class="mode-badge coming-soon">Em Breve</span>
-                        </div>
-                        <div class="mode-description">
-                            <p>Jogue contra outros jogadores em tempo real.</p>
-                            <ul class="mode-features">
-                                <li>Partidas rápidas (1 vs 1)</li>
-                                <li>Necessária a conecção a um servidor</li>
-                            </ul>
-                        </div>
-                        <div class="mode-actions">
-                            <button class="btn btn-secondary btn-block" onclick="notifyComingSoon()" disabled>
-                                Online Multiplayer
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- SPLIT SCREEN -->
-                    <div class="mode-card">
-                        <div class="mode-header">
-                            <h3 class="mode-title">Split Screen</h3>
-                            <span class="mode-badge">Disponível</span>
-                        </div>
-                        <div class="mode-description">
-                            <p>Jogo a dois no mesmo computador.</p>
-                            <ul class="mode-features">
-                                <li>2 jogadores num teclado</li>
-                                <li>Controles separados</li>
-                                <li>Modo competitivo local</li>
-                                <li>Sem necessidade de internet</li>
-                            </ul>
-                        </div>
-                        <div class="mode-actions">
-                            <button class="btn btn-primary btn-block" onclick="window.location.href='splitscreen-setup.html'">
-                                Iniciar Split Screen
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <br>
+    <div class="page">
+        <header class="site-header">
+            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <nav aria-label="Principal">
+                <a href="index.html">Menu</a>
+                <a href="instructions.html">Instruções</a>
+                <a href="play.html" aria-current="page">Jogar</a>
+            </nav>
+            <button type="button" class="music" data-music></button>
+        </header>
 
-                <!-- CAIXA DE CONTROLES -->
-                <div class="mode-card">
-                    <div class="controls-title">Controles do Jogo</div>
-                    
-                    <div class="controls-line">
-                        <!-- JOGADOR 1 -->
-                        <div class="player-line">
-                            <div class="player-label">
-                                <h4>Jogador 1</h4>
-                                <p>Single Player</p>
-                            </div>
-                            
-                            <div class="controls-items">
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/rei/rei.png" alt="Rei">
-                                    </div>
-                                    <div class="key">A</div>
-                                    <div class="control-label">Rei</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/princesa/princesa.png" alt="Princesa">
-                                    </div>
-                                    <div class="key">S</div>
-                                    <div class="control-label">Princesa</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/bruxa/bruxa.png" alt="Bruxa">
-                                    </div>
-                                    <div class="key">D</div>
-                                    <div class="control-label">Bruxa</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/lobo/lobo.png" alt="Lobo">
-                                    </div>
-                                    <div class="key">W</div>
-                                    <div class="control-label">Lobo</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/aldeao/aldeao.png" alt="Aldeão">
-                                    </div>
-                                    <div class="key">ESPAÇO</div>
-                                    <div class="control-label">Aldeão</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="player-divider"></div>
-                        
-                        <!-- JOGADOR 2 -->
-                        <div class="player-line">
-                            <div class="player-label">
-                                <h4>Jogador 2</h4>
-                                <p>Split Screen</p>
-                            </div>
-                            
-                            <div class="controls-items">
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/rei/rei.png" alt="Rei">
-                                    </div>
-                                    <div class="key">←</div>
-                                    <div class="control-label">Rei</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/princesa/princesa.png" alt="Princesa">
-                                    </div>
-                                    <div class="key">↑</div>
-                                    <div class="control-label">Princesa</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/bruxa/bruxa.png" alt="Bruxa">
-                                    </div>
-                                    <div class="key">→</div>
-                                    <div class="control-label">Bruxa</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/lobo/lobo.png" alt="Lobo">
-                                    </div>
-                                    <div class="key">↓</div>
-                                    <div class="control-label">Lobo</div>
-                                </div>
-                                
-                                <div class="control-item">
-                                    <div class="control-character">
-                                        <img src="assets/aldeao/aldeao.png" alt="Aldeão">
-                                    </div>
-                                    <div class="key">ENTER</div>
-                                    <div class="control-label">Aldeão</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="navigation-actions">
-                    <a href="instructions.html" class="btn btn-outline">
-                        Ver Instruções
-                    </a>
-                    <a href="index.html" class="btn btn-outline">
-                        Voltar ao Menu
-                    </a>
-                </div>
+        <main>
+            <h1>Escolhe o modo de jogo</h1>
+            <div class="cards section">
+                <section class="card mode">
+                    <h2>Single Player</h2>
+                    <p>Joga sozinho e melhora os teus tempos de reação.</p>
+                    <ul>
+                        <li>10 rondas por jogo</li>
+                        <li>Os teus 5 melhores tempos ficam guardados</li>
+                    </ul>
+                    <a class="btn main" href="singleplayer.html">Jogar sozinho</a>
+                </section>
+                <section class="card mode">
+                    <h2>Split Screen</h2>
+                    <p>Dois jogadores no mesmo computador, cada um com as suas teclas.</p>
+                    <ul>
+                        <li>10 rondas para cada um</li>
+                        <li>Ganha quem terminar em menos tempo</li>
+                    </ul>
+                    <a class="btn main" href="splitscreen-setup.html">Jogar a dois</a>
+                </section>
             </div>
+            <p class="soon">O multiplayer online está em desenvolvimento.</p>
+
+            <section class="section">
+                <h2>Controlos</h2>
+                <table class="keys">
+                    <thead>
+                        <tr><th scope="col">Personagem</th><th scope="col">Sozinho e Jogador 1</th><th scope="col">Jogador 2</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span><img src="assets/rei/rei.png" alt="">Rei</span></th>
+                            <td><kbd>A</kbd></td>
+                            <td><kbd>←</kbd></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span><img src="assets/princesa/princesa.png" alt="">Princesa</span></th>
+                            <td><kbd>S</kbd></td>
+                            <td><kbd>↑</kbd></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span><img src="assets/bruxa/bruxa.png" alt="">Bruxa</span></th>
+                            <td><kbd>D</kbd></td>
+                            <td><kbd>→</kbd></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span><img src="assets/lobo/lobo.png" alt="">Lobo</span></th>
+                            <td><kbd>W</kbd></td>
+                            <td><kbd>↓</kbd></td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span><img src="assets/aldeao/aldeao.png" alt="">Aldeão</span></th>
+                            <td><kbd>Espaço</kbd></td>
+                            <td><kbd>Enter</kbd></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
         </main>
-        
-        <footer class="footer">
-            <div class="footer-bottom">
-                <p>© 2024 Reaction Kingdom - Tudo se resume ao tempo</p>
-            </div>
-        </footer>
+
+        <footer class="site-footer">Tudo se resume ao tempo</footer>
     </div>
-    
-    <!-- Header será carregado por app.js -->
 
-    <script>
-        // Funções do jogo
-        function startGame(mode) {
-            let modeName = '';
-            switch(mode) {
-                case 'single':
-                    modeName = 'Single Player';
-                    break;
-                case 'split':
-                    modeName = 'Split Screen';
-                    break;
-            }
-            const gs = document.getElementById('gameStatus');
-            if (gs) gs.textContent = `Iniciando ${modeName}...`;
-            alert(`Modo ${modeName} iniciado!`);
-        }
-
-        function notifyComingSoon() {
-            alert('Multiplayer Online estará disponível em breve!');
-        }
-    </script>
-
-    <script src="app.js"></script>
-    <script src="music.js"></script>
+    <script src="js/music.js"></script>
 </body>
 </html>
