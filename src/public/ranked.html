@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rank - Reaction Kingdom</title>
+    <meta name="description" content="Joga contra um adversário ao acaso e ganha pontos.">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="torch left"></div>
+    <div class="torch right"></div>
+    <div class="page" id="lobby">
+        <header class="site-header">
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
+            <nav aria-label="Principal">
+                <a href="index.html"><i class="icon i-castelo"></i> Menu</a>
+                <a href="instructions.html"><i class="icon i-pergaminho"></i> Instruções</a>
+                <a href="play.html" aria-current="page"><i class="icon i-espadas"></i> Jogar</a>
+            </nav>
+            <button type="button" class="music" data-music></button>
+        </header>
+
+        <main>
+            <form id="inicio">
+                <h1>Rank</h1>
+                <p class="lead">Um contra um com um adversário ao acaso. Quem acabar primeiro as 10 rondas ganha pontos.</p>
+                <p class="notice" id="aviso" role="status"></p>
+                <div class="card rating">
+                    <i class="icon i-coroa"></i>
+                    <div>
+                        <p class="points"><span data-pontos></span> pontos</p>
+                        <p><strong data-titulo></strong>. <span id="historico"></span></p>
+                    </div>
+                </div>
+                <div class="card name-card">
+                    <label for="nome">O teu nome</label>
+                    <input type="text" id="nome" placeholder="Jogador" maxlength="12" autocomplete="off">
+                </div>
+                <div class="actions centred">
+                    <button class="btn main"><i class="icon i-espadas"></i> Procurar adversário</button>
+                </div>
+                <p class="soon">Vencer quem tem mais pontos do que tu vale mais. Sair a meio conta como derrota.</p>
+            </form>
+
+            <section id="procura" hidden>
+                <i class="icon i-ampulheta" id="ampulheta"></i>
+                <h1>À procura de um adversário</h1>
+                <p class="search-time" id="tempo-procura"></p>
+                <p class="lead">Se ninguém aparecer num minuto, jogas contra um bot.</p>
+                <button type="button" class="btn" id="cancelar"><i class="icon i-porta"></i> Cancelar</button>
+            </section>
+
+            <section id="resultados" hidden>
+                <div class="winner-line">
+                    <i class="icon i-louro" id="emblema"></i>
+                    <h1 id="titulo-resultados" tabindex="-1"></h1>
+                    <p id="nota"></p>
+                </div>
+                <div class="card rating-change">
+                    <p class="points"><span data-pontos></span> pontos <strong id="diferenca"></strong></p>
+                    <p data-titulo></p>
+                    <dl class="facts">
+                        <div><dt>Tu</dt><dd id="meu-tempo"></dd></div>
+                        <div><dt id="rival-nome"></dt><dd id="rival-tempo"></dd></div>
+                    </dl>
+                </div>
+                <div class="actions centred">
+                    <button type="button" class="btn main" id="outra"><i class="icon i-repetir"></i> Jogar outra</button>
+                    <a class="btn" href="play.html"><i class="icon i-castelo"></i> Menu</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Tudo se resume ao tempo</p>
+            <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </footer>
+    </div>
+
+    <main class="game" id="jogo" hidden>
+        <div class="game-bar">
+            <a class="btn small" href="play.html"><i class="icon i-porta"></i> Voltar</a>
+            <span class="title">Contra <span id="contra"></span></span>
+        </div>
+        <div class="with-board">
+        <section class="panel">
+            <dl class="hud">
+                <div><dt><i class="icon i-estandarte"></i> Ronda</dt><dd data-ronda>1/10</dd></div>
+                <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros>0</dd></div>
+                <div class="clock"><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo>00:00.0</dd></div>
+            </dl>
+            <progress data-progresso max="10" value="1" aria-label="Progresso"></progress>
+            <div class="stage">
+                <div class="state" data-estado role="status">A carregar</div>
+                <div class="characters" data-personagens></div>
+            </div>
+            <div class="answers" data-respostas></div>
+        </section>
+        <ol class="board" id="quadro-jogo" aria-label="Classificação"></ol>
+        </div>
+    </main>
+
+    <script src="js/vendor/peerjs.min.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/rede.js"></script>
+    <script src="js/classificacao.js"></script>
+    <script src="js/elo.js"></script>
+    <script src="js/ranked.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>

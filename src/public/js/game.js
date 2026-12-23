@@ -137,9 +137,17 @@ class Jogador {
         }));
     }
 
+    parar() {
+        this.ativo = false;
+        clearInterval(this.relogio);
+        clearInterval(this.contagem);
+        clearTimeout(this.espera);
+    }
+
     /** Painel a zeros, antes de começar. */
     preparar() {
-        this.ativo = false;
+        this.parar();
+        this.emCooldown = false;
         this.ronda = 1;
         this.certas = this.tentativas = 0;
         this.parte('personagens').replaceChildren();
@@ -150,8 +158,7 @@ class Jogador {
     }
 
     comecar() {
-        clearInterval(this.relogio);
-        clearInterval(this.contagem);
+        this.parar();
         this.ronda = 1;
         this.certas = 0;
         this.tentativas = 0;
@@ -194,7 +201,7 @@ class Jogador {
         this.botoes[personagem].classList.add(certa ? 'correct' : 'incorrect');
         if (certa) {
             this.certas++;
-            setTimeout(() => this.avancar(), PAUSA_APOS_ACERTO);
+            this.espera = setTimeout(() => this.avancar(), PAUSA_APOS_ACERTO);
         } else {
             this.iniciarCooldown();
         }

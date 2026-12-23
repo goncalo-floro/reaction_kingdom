@@ -8,7 +8,8 @@ Jogo medieval de reflexos e raciocínio rápido. O objetivo é responder correta
 
 - **Single Player:** 10 rondas contra o relógio. Os teus 5 melhores tempos ficam guardados no browser.
 - **Split Screen:** dois jogadores no mesmo computador, cada um com as suas teclas.
-- **Online:** um contra um pela internet. Crias uma sala, envias o link e cada um joga as suas 10 rondas.
+- **Salas online:** até 8 amigos, com um código ou um link, e a classificação a mudar em direto.
+- **Rank:** um contra um com um adversário ao acaso. Ganhas ou perdes pontos como no xadrez (Elo). Se ninguém aparecer num minuto, jogas contra um de três bots, que demoram 2:30, 1:40 ou 0:40.
 
 | Personagem | Sozinho, online e Jogador 1 | Jogador 2 |
 |---|---|---|
@@ -32,9 +33,9 @@ Depois abre http://localhost:5500. Para parar: `docker compose down`.
 
 ## Como funciona o online
 
-Os dois browsers ligam-se diretamente por WebRTC, com o [PeerJS](https://peerjs.com). O servidor público e gratuito do PeerJS só os ajuda a encontrarem-se, por isso não há servidor próprio nem contas. Algumas redes, como as de escolas e empresas, podem bloquear a ligação.
+Os browsers ligam-se diretamente por WebRTC, com o [PeerJS](https://peerjs.com). O servidor público e gratuito do PeerJS só os ajuda a encontrarem-se, por isso não há servidor próprio nem contas. Numa sala, quem a cria recebe o progresso de todos e reenvia-o; se sair, a sala fecha. Os pontos do rank ficam guardados só no browser de cada jogador. Algumas redes, como as de escolas e empresas, podem bloquear a ligação.
 
-Para usar um servidor teu, define `window.PEER_OPCOES` com as [opções do PeerJS](https://peerjs.com/docs/#peer-options) antes de carregar `js/online.js`.
+Para usar um servidor teu, define `window.PEER_OPCOES` com as [opções do PeerJS](https://peerjs.com/docs/#peer-options) antes de carregar os scripts da página.
 
 ## Estrutura
 
