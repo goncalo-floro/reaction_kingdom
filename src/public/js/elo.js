@@ -1,15 +1,17 @@
 // Pontos do rank, como no xadrez (Elo), e os três bots.
-const PONTOS_INICIAIS = 1000;
-const PONTOS_MINIMOS = 100;
+const PONTOS_MAXIMOS = 1000;
+const PONTOS_INICIAIS = 500;
+const PONTOS_MINIMOS = 0;
+const PERFIL = 'rankedPerfil';
 const FATOR_K = 32; // o máximo que se ganha ou perde numa partida
 
 const BOTS = [
-    { nome: 'Bot fácil', tempo: 150000, pontos: 800, erros: 4 },
-    { nome: 'Bot médio', tempo: 100000, pontos: 1200, erros: 2 },
-    { nome: 'Bot difícil', tempo: 40000, pontos: 1600, erros: 1 }
+    { nome: 'Bot fácil', tempo: 150000, pontos: 250, erros: 4 },
+    { nome: 'Bot médio', tempo: 100000, pontos: 500, erros: 2 },
+    { nome: 'Bot difícil', tempo: 40000, pontos: 800, erros: 1 }
 ];
 
-const TITULOS = [[1700, 'Rei'], [1500, 'Duque'], [1300, 'Barão'], [1100, 'Cavaleiro'], [900, 'Escudeiro'], [0, 'Aldeão']];
+const TITULOS = [[PONTOS_MAXIMOS, 'Grandmaster'], [900, 'Rei'], [750, 'Duque'], [600, 'Barão'], [400, 'Cavaleiro'], [200, 'Escudeiro'], [0, 'Aldeão']];
 const titulo = pontos => TITULOS.find(([minimo]) => pontos >= minimo)[1];
 
 /** Quanto mais pontos tens face ao adversário, menos ganhas e mais perdes. */
@@ -21,7 +23,7 @@ function variacao(meus, dele, venci) {
 
 /** Ao acaso, mas é mais provável sair um bot do teu nível. */
 function escolherBot(pontos) {
-    const pesos = BOTS.map(bot => Math.exp(-Math.abs(bot.pontos - pontos) / 250));
+    const pesos = BOTS.map(bot => Math.exp(-Math.abs(bot.pontos - pontos) / 200));
     let sorte = Math.random() * pesos.reduce((a, b) => a + b);
     return BOTS.find((bot, i) => (sorte -= pesos[i]) < 0) || BOTS[1];
 }
@@ -37,21 +39,31 @@ function ritmoDoBot(bot) {
     });
 }
 
+/** Jogando é impossível passar do máximo: só alterando os pontos à mão. */
+const pontosImpossiveis = pontos => Number(pontos) > PONTOS_MAXIMOS;
+
 function lerPerfil() {
-    const p = ler('ranked');
+    const p = ler(PERFIL);
     const contar = n => Number.isInteger(n) && n >= 0 ? n : 0;
+    if (pontosImpossiveis(p?.pontos)) {
+        const castigo = { pontos: 0, vitorias: 0, derrotas: 0, batota: true };
+        guardar(PERFIL, castigo);
+        return castigo;
+    }
     return {
         pontos: Number.isInteger(p?.pontos) && p.pontos >= PONTOS_MINIMOS ? p.pontos : PONTOS_INICIAIS,
         vitorias: contar(p?.vitorias),
-        derrotas: contar(p?.derrotas)
+        derrotas: contar(p?.derrotas),
+        batota: Boolean(p?.batota) // o aviso fica até acabar a partida seguinte
     };
 }
 
-/** Aplica o resultado de uma partida e devolve a diferença de pontos. */
+/** Aplica o resultado de uma partida e devolve a diferença de pontos, sem sair dos limites. */
 function registarPartida(pontosDele, venci) {
     const perfil = lerPerfil();
-    const pontos = Math.max(PONTOS_MINIMOS, perfil.pontos + variacao(perfil.pontos, pontosDele, venci));
-    guardar('ranked', {
+    const total = perfil.pontos + variacao(perfil.pontos, pontosDele, venci);
+    const pontos = Math.min(PONTOS_MAXIMOS, Math.max(PONTOS_MINIMOS, total));
+    guardar(PERFIL, {
         pontos,
         vitorias: perfil.vitorias + (venci ? 1 : 0),
         derrotas: perfil.derrotas + (venci ? 0 : 1)
@@ -60,4 +72,4 @@ function registarPartida(pontosDele, venci) {
     return pontos - perfil.pontos;
 }
 
-if (typeof module !== 'undefined') module.exports = { BOTS, variacao, titulo, escolherBot, ritmoDoBot };
+if (typeof module !== 'undefined') module.exports = { PONTOS_MAXIMOS, PONTOS_INICIAIS, lerPerfil, registarPartida, pontosImpossiveis, BOTS, variacao, titulo, escolherBot, ritmoDoBot };

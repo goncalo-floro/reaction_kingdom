@@ -16,6 +16,7 @@ let contagem = null;
 let partida = null; // { rival, eu, ligacao, anfitriao, decidida, ... }
 
 const quadro = new Quadro($('quadro-jogo'));
+const comSinal = n => n > 0 ? `+${n}` : String(n).replace('-', '−');
 
 function mostrar(ecra) {
     for (const nome of ecras) $(nome).hidden = nome !== ecra;
@@ -23,7 +24,10 @@ function mostrar(ecra) {
 }
 
 function mostrarPerfil() {
-    const { pontos, vitorias, derrotas } = lerPerfil();
+    const { pontos, vitorias, derrotas, batota } = lerPerfil();
+    const mestre = pontos >= PONTOS_MAXIMOS;
+    for (const el of document.querySelectorAll('.rank-card')) el.classList.toggle('grandmaster', mestre);
+    $('batota').hidden = !batota;
     for (const el of document.querySelectorAll('[data-pontos]')) el.textContent = pontos;
     for (const el of document.querySelectorAll('[data-titulo]')) el.textContent = titulo(pontos);
     $('historico').textContent = `${vitorias} ${vitorias === 1 ? 'vitória' : 'vitórias'}, ${derrotas} ${derrotas === 1 ? 'derrota' : 'derrotas'}`;
@@ -47,7 +51,9 @@ function saudacao() {
 }
 
 function rivalDe(dados) {
-    return { nome: limparNome(dados.nome, 'Adversário'), pontos: inteiro(dados.pontos, PONTOS_MINIMOS, 4000) ? dados.pontos : PONTOS_INICIAIS };
+    const nome = limparNome(dados.nome, 'Adversário');
+    if (pontosImpossiveis(dados.pontos)) return { nome, pontos: 0, batota: true };
+    return { nome, pontos: inteiro(dados.pontos, PONTOS_MINIMOS, PONTOS_MAXIMOS) ? dados.pontos : PONTOS_INICIAIS };
 }
 
 /** Espera no lugar por alguém. Devolve a partida, ou null se passar o tempo. */
@@ -215,7 +221,8 @@ function contar(aoComecar) {
     clearInterval(contagem);
     jogador.preparar();
     quadro.limpar();
-    $('contra').textContent = `${esta.rival.nome}, ${esta.rival.pontos} pontos`;
+    const { nome, pontos, batota } = esta.rival;
+    $('contra').textContent = batota ? `${nome}, 0 pontos (apanhado a fazer batota)` : `${nome}, ${titulo(pontos)}, ${pontos} pontos`;
     mostrar('jogo');
     atualizarQuadro();
     jogador.estado('waiting', `Começa em ${restante}`);
@@ -281,8 +288,9 @@ function decidir(venci, nota = '') {
     $('emblema').className = `icon i-${venci ? 'louro' : 'partido'}`;
     $('titulo-resultados').textContent = venci ? 'Vitória!' : 'Derrota';
     $('nota').textContent = nota || (venci ? `Acabaste antes de ${rival.nome}.` : `${rival.nome} acabou primeiro.`);
-    $('diferenca').textContent = diferenca > 0 ? `+${diferenca}` : String(diferenca).replace('-', '−');
+    $('diferenca').textContent = comSinal(diferenca);
     $('diferenca').className = venci ? 'up' : 'down';
+    $('mestre').textContent = lerPerfil().pontos < PONTOS_MAXIMOS ? '' : diferenca > 0 ? 'Chegaste ao máximo. És Grandmaster do jogo!' : 'És Grandmaster do jogo. Já tens a pontuação máxima.';
     $('meu-tempo').textContent = situacao(eu);
     $('rival-nome').textContent = rival.nome;
     $('rival-tempo').textContent = situacao(rival);
@@ -332,7 +340,7 @@ carregarImagens();
 const pendente = ler('rankedPendente');
 if (pendente && Number.isInteger(pendente.pontos)) {
     const perdidos = registarPartida(pendente.pontos, false);
-    $('aviso').textContent = `Saíste a meio da última partida, por isso contou como derrota (${String(perdidos).replace('-', '−')} pontos).`;
+    $('aviso').textContent = `Saíste a meio da última partida, por isso contou como derrota (${comSinal(perdidos)} pontos).`;
 }
 mostrarPerfil();
 $('nome').value = lerTexto('onlineName') || '';

@@ -29,11 +29,12 @@
                 <h1>Rank</h1>
                 <p class="lead">Um contra um com um adversário ao acaso. Quem acabar primeiro as 10 rondas ganha pontos.</p>
                 <p class="notice" id="aviso" role="status"></p>
-                <div class="card rating">
+                <p class="notice cheat" id="batota" role="alert" hidden><strong>Batota detetada!</strong> Os teus pontos foram alterados para mais do que o máximo, por isso ficaste com 0.</p>
+                <div class="card rating rank-card">
                     <i class="icon i-coroa"></i>
                     <div>
                         <p class="points"><span data-pontos></span> pontos</p>
-                        <p><strong data-titulo></strong>. <span id="historico"></span></p>
+                        <p><strong class="rank-title" data-titulo></strong>. <span id="historico"></span></p>
                     </div>
                 </div>
                 <div class="card name-card">
@@ -43,7 +44,7 @@
                 <div class="actions centred">
                     <button class="btn main"><i class="icon i-espadas"></i> Procurar adversário</button>
                 </div>
-                <p class="soon">Vencer quem tem mais pontos do que tu vale mais. Sair a meio conta como derrota.</p>
+                <p class="soon">Vencer quem tem mais pontos do que tu vale mais. Sair a meio conta como derrota. Com 1000 pontos, o máximo, és Grandmaster.</p>
             </form>
 
             <section id="procura" hidden>
@@ -60,9 +61,10 @@
                     <h1 id="titulo-resultados" tabindex="-1"></h1>
                     <p id="nota"></p>
                 </div>
-                <div class="card rating-change">
+                <div class="card rating-change rank-card">
                     <p class="points"><span data-pontos></span> pontos <strong id="diferenca"></strong></p>
-                    <p data-titulo></p>
+                    <p class="rank-title" data-titulo></p>
+                    <p id="mestre"></p>
                     <dl class="facts">
                         <div><dt>Tu</dt><dd id="meu-tempo"></dd></div>
                         <div><dt id="rival-nome"></dt><dd id="rival-tempo"></dd></div>

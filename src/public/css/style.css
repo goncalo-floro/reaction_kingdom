@@ -218,6 +218,10 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .points .up { color: var(--right); } .points .down { color: var(--wrong); }
 .rating-change { max-width: 480px; margin: 0 auto; text-align: center; }
 .rating-change .facts { margin: 1rem 0 0; }
+.notice.cheat { color: #fff; background: var(--wrong); border-color: #4f0c08; }
+.grandmaster .rank-title { font: 700 1.3rem var(--title); color: #7a4d00; }
+.grandmaster.rating > .icon { color: var(--gold); filter: drop-shadow(0 2px 1px rgba(80, 50, 0, .6)); }
+.rank-card.grandmaster { filter: drop-shadow(0 0 14px rgba(240, 199, 94, .85)); }
 #ampulheta { display: block; font-size: 4.5rem; width: 1em; height: 1em; margin: 1.5rem auto .8rem; color: var(--gold-light); animation: turn 4s infinite; }
 @keyframes turn { 0%, 70% { rotate: 0deg; } 85%, 100% { rotate: 180deg; } }
 .search-time { font: 700 3rem/1.2 var(--title); font-variant-numeric: tabular-nums; }

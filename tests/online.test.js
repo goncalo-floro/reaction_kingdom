@@ -1,7 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { TOTAL_RONDAS } = Object.assign(globalThis, { TOTAL_RONDAS: 10 });
-const { BOTS, variacao, titulo, escolherBot, ritmoDoBot } = require('../src/public/js/elo.js');
+const guardado = {};
+globalThis.ler = chave => guardado[chave] ?? null;
+globalThis.guardar = (chave, valor) => { guardado[chave] = valor; };
+const { BOTS, PONTOS_MAXIMOS, lerPerfil, registarPartida, variacao, titulo, escolherBot, ritmoDoBot } = require('../src/public/js/elo.js');
 const { ordenar } = require('../src/public/js/classificacao.js');
 
 test('pontos como no xadrez', () => {
@@ -13,7 +16,7 @@ test('pontos como no xadrez', () => {
     assert.equal(variacao(3000, 100, true), 1);
     assert.equal(variacao(100, 3000, false), -1);
     for (const [a, b] of [[1000, 1200], [1450, 900]]) assert.equal(variacao(a, b, true), -variacao(b, a, false));
-    assert.deepEqual([100, 900, 1700].map(titulo), ['Aldeão', 'Escudeiro', 'Rei']);
+    assert.deepEqual([0, 500, 999, 1000].map(titulo), ['Aldeão', 'Cavaleiro', 'Rei', 'Grandmaster']);
 });
 
 test('os bots demoram 2:30, 1:40 e 0:40', () => {
@@ -24,8 +27,33 @@ test('os bots demoram 2:30, 1:40 e 0:40', () => {
         assert.equal(ritmo.at(-1), bot.tempo);
         assert.ok(ritmo.every((t, k) => t > (ritmo[k - 1] ?? 0)));
     }
-    const saidas = Array.from({ length: 3000 }, () => escolherBot(1000).nome);
+    const saidas = Array.from({ length: 3000 }, () => escolherBot(500).nome);
     for (const bot of BOTS) assert.ok(saidas.includes(bot.nome), bot.nome);
+});
+
+test('limites de pontos e batota', () => {
+    const chave = 'rankedPerfil';
+    const pontos = n => { guardado[chave] = { pontos: n, vitorias: 3, derrotas: 1 }; };
+    assert.equal(lerPerfil().pontos, 500);
+
+    pontos(995);
+    assert.equal(registarPartida(900, true), 5, 'só ganha até ao máximo');
+    assert.equal(registarPartida(900, true), 0, 'no máximo já não ganha');
+    assert.equal(lerPerfil().pontos, PONTOS_MAXIMOS);
+    assert.equal(lerPerfil().batota, false, 'chegar ao máximo a jogar não é batota');
+    assert.ok(registarPartida(900, false) < 0, 'mas ainda perde');
+
+    pontos(3);
+    assert.equal(registarPartida(100, false), -3);
+    assert.equal(lerPerfil().pontos, 0);
+
+    for (const falso of [1001, 99999, 1000.5, '5000']) {
+        pontos(falso);
+        assert.deepEqual(lerPerfil(), { pontos: 0, vitorias: 0, derrotas: 0, batota: true });
+        assert.equal(lerPerfil().batota, true, 'o aviso mantém-se');
+    }
+    registarPartida(0, true);
+    assert.deepEqual(lerPerfil(), { pontos: 16, vitorias: 1, derrotas: 0, batota: false });
 });
 
 test('ordem da classificação', () => {
