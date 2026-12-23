@@ -112,6 +112,7 @@ class Jogador {
         this.painel = painel;
         this.teclas = teclas;
         this.aoTerminar = aoTerminar;
+        this.aoMudar = null; // chamado quando muda a ronda ou os erros
         this.ativo = false;
         this.criarBotoes();
     }
@@ -134,6 +135,18 @@ class Jogador {
             this.botoes[p] = botao;
             return botao;
         }));
+    }
+
+    /** Painel a zeros, antes de começar. */
+    preparar() {
+        this.ativo = false;
+        this.ronda = 1;
+        this.certas = this.tentativas = 0;
+        this.parte('personagens').replaceChildren();
+        this.limparBotoes();
+        for (const botao of Object.values(this.botoes)) botao.disabled = true;
+        this.mostrarTempo(0);
+        this.mostrarNumeros();
     }
 
     comecar() {
@@ -246,6 +259,7 @@ class Jogador {
         this.parte('ronda').textContent = `${this.ronda}/${TOTAL_RONDAS}`;
         this.parte('erros').textContent = this.tentativas - this.certas;
         this.parte('progresso').value = this.ronda;
+        this.aoMudar?.();
     }
 }
 

@@ -69,7 +69,7 @@ h2 .icon { margin-right: .25rem; }
 .music[aria-pressed=false]::after { content: ""; position: absolute; width: 3px; height: 34px; background: #e0685e; transform: rotate(45deg); border-radius: 2px; }
 
 .card { color: var(--ink); border: 26px solid transparent; border-image: url(../assets/backgrounds/pergaminho.svg) 30 fill / 30px / 0 stretch; padding: .3rem .4rem; filter: drop-shadow(0 7px 7px rgba(0, 0, 0, .4)); }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.25rem; }
 .card.mode { display: flex; flex-direction: column; gap: .8rem; }
 .card.mode .btn { margin-top: auto; }
 .card.mode h2, .card.mode > p { text-align: center; }
@@ -171,6 +171,27 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .split .answer { font-size: .95rem; }
 .end { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1.5rem; padding: 1rem; color: #fff; background: var(--wood); }
 
+.rival { flex: none; display: flex; align-items: center; gap: .3rem .8rem; color: #ef8a80; }
+.rival strong { font-family: var(--title); }
+.rival progress { --bar: #ef8a80; flex: 1; width: auto; min-width: 40px; height: 8px; }
+.rival span { color: var(--on-stone); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---------- Online ---------- */
+.notice:not(:empty) { margin-top: 1rem; padding: .6rem 1rem; color: var(--ink); background: #f7d983; border-left: 6px solid #7b2e2e; border-radius: 3px; }
+.name-card { margin: 1.5rem 0 1.25rem; }
+.card label { display: block; font: 700 1.05rem var(--title); margin-bottom: .3rem; }
+.card input { width: 100%; font: 700 1.2rem var(--text); color: var(--ink); background: #fff; border: 2px solid var(--gold); border-radius: 6px; padding: .5rem .8rem; }
+.card.mode label { margin-bottom: -.5rem; text-align: center; }
+.code-input { text-align: center; letter-spacing: .3em; text-transform: uppercase; }
+#espera { max-width: 640px; margin: 0 auto; text-align: center; }
+.room { margin: 1.2rem 0; }
+.room-code { font: 700 clamp(2.4rem, 11vw, 4.2rem)/1.2 var(--title); letter-spacing: .12em; }
+.share { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 .4rem; }
+.share input { flex: 1 1 240px; width: auto; min-width: 0; font-size: 1rem; font-weight: 400; }
+.waiting { margin: 0 auto 1.2rem; }
+.actions.centred { justify-content: center; margin-top: 1.5rem; }
+.btn:disabled { filter: grayscale(.8) brightness(.75); cursor: not-allowed; }
+
 /* ---------- Resultados ---------- */
 .results { max-width: 620px; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; width: 100%; }
 .results.wide { max-width: 900px; }
@@ -199,7 +220,7 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .player-card dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ---------- Tochas nas margens, só quando há espaço ---------- */
-.torch { display: none; }
+.torch { display: none; pointer-events: none; }
 @media (min-width: 1300px) {
     .torch { display: block; position: fixed; top: 24vh; width: 70px; height: 175px; background: url(../assets/tocha.svg) center / contain no-repeat; }
     .torch.left { left: calc((100vw - 1040px) / 4 - 35px); } .torch.right { right: calc((100vw - 1040px) / 4 - 35px); }

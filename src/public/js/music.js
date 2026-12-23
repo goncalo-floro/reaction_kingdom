@@ -1,6 +1,6 @@
 // Música de fundo e o botão que a liga e desliga. A escolha fica guardada.
 (function () {
-    const PAGINAS_DE_JOGO = ['singleplayer', 'splitscreen-setup', 'splitscreen', 'splitscreen-results'];
+    const PAGINAS_DE_JOGO = ['singleplayer', 'splitscreen-setup', 'splitscreen', 'splitscreen-results', 'online'];
     // Funciona com e sem .html no endereço (o Netlify pode tirá-lo).
     const pagina = window.location.pathname.split('/').pop().replace(/\.html$/, '');
     const faixa = PAGINAS_DE_JOGO.includes(pagina) ? 'game' : 'lobby';

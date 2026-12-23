@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online - Reaction Kingdom</title>
+    <meta name="description" content="Joga um contra um pela internet.">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="torch left"></div>
+    <div class="torch right"></div>
+    <div class="page" id="lobby">
+        <header class="site-header">
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
+            <nav aria-label="Principal">
+                <a href="index.html"><i class="icon i-castelo"></i> Menu</a>
+                <a href="instructions.html"><i class="icon i-pergaminho"></i> Instruções</a>
+                <a href="play.html" aria-current="page"><i class="icon i-espadas"></i> Jogar</a>
+            </nav>
+            <button type="button" class="music" data-music></button>
+        </header>
+
+        <main>
+            <section id="entrada">
+                <h1>Jogar online</h1>
+                <p class="lead">Um contra um. Cada um joga as suas 10 rondas e ganha quem terminar em menos tempo.</p>
+                <p class="notice" id="aviso" role="status"></p>
+                <div class="card name-card">
+                    <label for="nome">O teu nome</label>
+                    <input type="text" id="nome" placeholder="Jogador" maxlength="12" autocomplete="off">
+                </div>
+                <div class="cards">
+                    <section class="card mode">
+                        <i class="icon emblem i-castelo"></i>
+                        <h2>Criar uma sala</h2>
+                        <p>Recebes um código e um link para enviar a um amigo.</p>
+                        <button type="button" class="btn main" id="criar"><i class="icon i-castelo"></i> Criar sala</button>
+                    </section>
+                    <form class="card mode" id="entrar">
+                        <i class="icon emblem i-porta"></i>
+                        <h2>Entrar numa sala</h2>
+                        <label for="sala">Código da sala</label>
+                        <input type="text" id="sala" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                        <button class="btn main"><i class="icon i-porta"></i> Entrar</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="espera" hidden>
+                <h1>Sala criada</h1>
+                <div class="card room">
+                    <p>Código da sala</p>
+                    <p class="room-code" id="codigo"></p>
+                    <div class="share">
+                        <input type="text" id="link" readonly aria-label="Link da sala">
+                        <button type="button" class="btn main" id="copiar"><i class="icon i-pergaminho"></i> Copiar link</button>
+                    </div>
+                    <p id="copiado" role="status"></p>
+                </div>
+                <p class="lead waiting"><i class="icon i-ampulheta"></i> À espera do teu adversário. O jogo começa sozinho quando ele entrar. Deixa esta página aberta.</p>
+                <button type="button" class="btn" id="cancelar"><i class="icon i-porta"></i> Cancelar</button>
+            </section>
+
+            <section id="resultados" hidden>
+                <div class="winner-line">
+                    <i class="icon i-louro" id="emblema"></i>
+                    <h1 id="titulo-resultados" tabindex="-1"></h1>
+                    <p id="espera-adversario" role="status"></p>
+                </div>
+                <div class="cards">
+            <section class="card player-card p1" id="meu-resultado">
+                <h2 class="player-name" id="eu-nome"></h2>
+                <dl>
+                    <div><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo></dd></div>
+                    <div><dt><i class="icon i-alvo"></i> Precisão</dt><dd data-precisao></dd></div>
+                    <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros></dd></div>
+                </dl>
+            </section>
+            <section class="card player-card p2" id="resultado-adversario">
+                <h2 class="player-name" data-adversario></h2>
+                <dl>
+                    <div><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo></dd></div>
+                    <div><dt><i class="icon i-alvo"></i> Precisão</dt><dd data-precisao></dd></div>
+                    <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros></dd></div>
+                </dl>
+            </section>
+                </div>
+                <div class="actions centred">
+                    <button type="button" class="btn main" id="desforra"><i class="icon i-repetir"></i> Desforra</button>
+                    <a class="btn" href="play.html"><i class="icon i-castelo"></i> Menu</a>
+                </div>
+                <p class="soon" id="estado-desforra" role="status"></p>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Tudo se resume ao tempo</p>
+            <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </footer>
+    </div>
+
+    <main class="game" id="jogo" hidden>
+        <div class="game-bar">
+            <a class="btn small" href="play.html"><i class="icon i-porta"></i> Voltar</a>
+            <span class="title">Qual é a personagem correta?</span>
+        </div>
+        <section class="panel">
+            <dl class="hud">
+                <div><dt><i class="icon i-estandarte"></i> Ronda</dt><dd data-ronda>1/10</dd></div>
+                <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros>0</dd></div>
+                <div class="clock"><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo>00:00.0</dd></div>
+            </dl>
+            <progress data-progresso max="10" value="1" aria-label="Progresso"></progress>
+            <div class="rival">
+                <strong data-adversario></strong>
+                <progress id="adversario-progresso" max="10" value="0" aria-label="Progresso do adversário"></progress>
+                <span id="adversario-texto"></span>
+            </div>
+            <div class="stage">
+                <div class="state" data-estado role="status">A carregar</div>
+                <div class="characters" data-personagens></div>
+            </div>
+            <div class="answers" data-respostas></div>
+        </section>
+    </main>
+
+    <script src="js/vendor/peerjs.min.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/online.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>
