@@ -2,6 +2,7 @@
 const PONTOS_MAXIMOS = 1000;
 const PONTOS_INICIAIS = 500;
 const PONTOS_MINIMOS = 0;
+const DERROTAS_PARA_DESCER = 3; // seguidas, para deixar de ser Grandmaster
 const PERFIL = 'rankedPerfil';
 const FATOR_K = 32; // o máximo que se ganha ou perde numa partida
 
@@ -46,7 +47,7 @@ function lerPerfil() {
     const p = ler(PERFIL);
     const contar = n => Number.isInteger(n) && n >= 0 ? n : 0;
     if (pontosImpossiveis(p?.pontos)) {
-        const castigo = { pontos: 0, vitorias: 0, derrotas: 0, batota: true };
+        const castigo = { pontos: 0, vitorias: 0, derrotas: 0, seguidas: 0, porPerder: 0, batota: true };
         guardar(PERFIL, castigo);
         return castigo;
     }
@@ -54,22 +55,41 @@ function lerPerfil() {
         pontos: Number.isInteger(p?.pontos) && p.pontos >= PONTOS_MINIMOS ? p.pontos : PONTOS_INICIAIS,
         vitorias: contar(p?.vitorias),
         derrotas: contar(p?.derrotas),
+        seguidas: contar(p?.seguidas), // derrotas seguidas como Grandmaster...
+        porPerder: contar(p?.porPerder), // ...e os pontos que elas valem
         batota: Boolean(p?.batota) // o aviso fica até acabar a partida seguinte
     };
 }
 
-/** Aplica o resultado de uma partida e devolve a diferença de pontos, sem sair dos limites. */
+/**
+ * Aplica o resultado de uma partida e devolve a diferença de pontos, sem sair dos limites.
+ * Um Grandmaster só desce à terceira derrota seguida, e aí perde os pontos das três.
+ */
 function registarPartida(pontosDele, venci) {
     const perfil = lerPerfil();
-    const total = perfil.pontos + variacao(perfil.pontos, pontosDele, venci);
+    let mudanca = variacao(perfil.pontos, pontosDele, venci);
+    let seguidas = 0;
+    let porPerder = 0;
+    if (perfil.pontos === PONTOS_MAXIMOS && !venci) {
+        seguidas = perfil.seguidas + 1;
+        porPerder = perfil.porPerder - mudanca;
+        mudanca = 0;
+        if (seguidas >= DERROTAS_PARA_DESCER) {
+            mudanca = -porPerder;
+            seguidas = porPerder = 0;
+        }
+    }
+    const total = perfil.pontos + mudanca;
     const pontos = Math.min(PONTOS_MAXIMOS, Math.max(PONTOS_MINIMOS, total));
     guardar(PERFIL, {
         pontos,
         vitorias: perfil.vitorias + (venci ? 1 : 0),
-        derrotas: perfil.derrotas + (venci ? 0 : 1)
+        derrotas: perfil.derrotas + (venci ? 0 : 1),
+        seguidas,
+        porPerder
     });
     guardar('rankedPendente', null);
     return pontos - perfil.pontos;
 }
 
-if (typeof module !== 'undefined') module.exports = { PONTOS_MAXIMOS, PONTOS_INICIAIS, lerPerfil, registarPartida, pontosImpossiveis, BOTS, variacao, titulo, escolherBot, ritmoDoBot };
+if (typeof module !== 'undefined') module.exports = { DERROTAS_PARA_DESCER, PONTOS_MAXIMOS, PONTOS_INICIAIS, lerPerfil, registarPartida, pontosImpossiveis, BOTS, variacao, titulo, escolherBot, ritmoDoBot };

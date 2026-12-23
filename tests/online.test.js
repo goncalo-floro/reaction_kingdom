@@ -41,7 +41,17 @@ test('limites de pontos e batota', () => {
     assert.equal(registarPartida(900, true), 0, 'no máximo já não ganha');
     assert.equal(lerPerfil().pontos, PONTOS_MAXIMOS);
     assert.equal(lerPerfil().batota, false, 'chegar ao máximo a jogar não é batota');
-    assert.ok(registarPartida(900, false) < 0, 'mas ainda perde');
+
+    const perda = -variacao(1000, 900, false);
+    const perder = () => registarPartida(900, false);
+    assert.deepEqual([perder(), perder()], [0, 0], 'duas derrotas seguidas não tiram pontos');
+    registarPartida(900, true);
+    assert.deepEqual([perder(), perder()], [0, 0], 'uma vitória pelo meio recomeça a contagem');
+    assert.equal(lerPerfil().pontos, PONTOS_MAXIMOS);
+    assert.equal(perder(), -3 * perda, 'à terceira perde os pontos das três');
+    assert.equal(titulo(lerPerfil().pontos), 'Rei');
+    assert.equal(lerPerfil().seguidas, 0);
+    assert.ok(perder() < 0, 'abaixo do máximo, cada derrota conta logo');
 
     pontos(3);
     assert.equal(registarPartida(100, false), -3);
@@ -49,11 +59,11 @@ test('limites de pontos e batota', () => {
 
     for (const falso of [1001, 99999, 1000.5, '5000']) {
         pontos(falso);
-        assert.deepEqual(lerPerfil(), { pontos: 0, vitorias: 0, derrotas: 0, batota: true });
+        assert.deepEqual(lerPerfil(), { pontos: 0, vitorias: 0, derrotas: 0, seguidas: 0, porPerder: 0, batota: true });
         assert.equal(lerPerfil().batota, true, 'o aviso mantém-se');
     }
     registarPartida(0, true);
-    assert.deepEqual(lerPerfil(), { pontos: 16, vitorias: 1, derrotas: 0, batota: false });
+    assert.deepEqual(lerPerfil(), { pontos: 16, vitorias: 1, derrotas: 0, seguidas: 0, porPerder: 0, batota: false });
 });
 
 test('ordem da classificação', () => {

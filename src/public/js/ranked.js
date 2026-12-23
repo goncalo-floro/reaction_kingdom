@@ -16,6 +16,7 @@ let contagem = null;
 let partida = null; // { rival, eu, ligacao, anfitriao, decidida, ... }
 
 const quadro = new Quadro($('quadro-jogo'));
+const avisoDescida = seguidas => seguidas === 0 ? '' : `Tens ${seguidas === 1 ? '1 derrota seguida' : `${seguidas} derrotas seguidas`}. À terceira deixas de ser Grandmaster.`;
 const comSinal = n => n > 0 ? `+${n}` : String(n).replace('-', '−');
 
 function mostrar(ecra) {
@@ -24,10 +25,11 @@ function mostrar(ecra) {
 }
 
 function mostrarPerfil() {
-    const { pontos, vitorias, derrotas, batota } = lerPerfil();
+    const { pontos, vitorias, derrotas, seguidas, batota } = lerPerfil();
     const mestre = pontos >= PONTOS_MAXIMOS;
     for (const el of document.querySelectorAll('.rank-card')) el.classList.toggle('grandmaster', mestre);
     $('batota').hidden = !batota;
+    $('risco').textContent = avisoDescida(seguidas);
     for (const el of document.querySelectorAll('[data-pontos]')) el.textContent = pontos;
     for (const el of document.querySelectorAll('[data-titulo]')) el.textContent = titulo(pontos);
     $('historico').textContent = `${vitorias} ${vitorias === 1 ? 'vitória' : 'vitórias'}, ${derrotas} ${derrotas === 1 ? 'derrota' : 'derrotas'}`;
@@ -283,14 +285,18 @@ function decidir(venci, nota = '') {
     partida.relogios.forEach(clearTimeout);
     jogador.parar();
     const { eu, rival } = partida;
+    const eraMestre = lerPerfil().pontos === PONTOS_MAXIMOS;
     const diferenca = registarPartida(rival.pontos, venci);
+    const { pontos, seguidas } = lerPerfil();
     const situacao = j => j.tempo !== null ? formatarTempo(j.tempo) : `Ronda ${j.ronda}/${TOTAL_RONDAS}`;
     $('emblema').className = `icon i-${venci ? 'louro' : 'partido'}`;
     $('titulo-resultados').textContent = venci ? 'Vitória!' : 'Derrota';
     $('nota').textContent = nota || (venci ? `Acabaste antes de ${rival.nome}.` : `${rival.nome} acabou primeiro.`);
     $('diferenca').textContent = comSinal(diferenca);
     $('diferenca').className = venci ? 'up' : 'down';
-    $('mestre').textContent = lerPerfil().pontos < PONTOS_MAXIMOS ? '' : diferenca > 0 ? 'Chegaste ao máximo. És Grandmaster do jogo!' : 'És Grandmaster do jogo. Já tens a pontuação máxima.';
+    $('mestre').textContent = pontos === PONTOS_MAXIMOS
+        ? (!eraMestre ? 'Chegaste ao máximo. És Grandmaster do jogo!' : venci ? 'És Grandmaster do jogo. Já tens a pontuação máxima.' : avisoDescida(seguidas))
+        : eraMestre ? 'Três derrotas seguidas: deixaste de ser Grandmaster.' : '';
     $('meu-tempo').textContent = situacao(eu);
     $('rival-nome').textContent = rival.nome;
     $('rival-tempo').textContent = situacao(rival);
