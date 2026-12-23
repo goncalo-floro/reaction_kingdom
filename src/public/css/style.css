@@ -186,6 +186,10 @@ progress::-moz-progress-bar { background: var(--team, var(--gold)); }
     .split .answer img { height: 44px; }
     .split .panel .stage { padding: .4rem .5rem .3rem; border-width: 3px; }
     .split .state { top: .2rem; }
+    .split .character figcaption { flex-wrap: nowrap; white-space: nowrap; font-size: .85rem; gap: .4rem; padding: 0 .4rem; }
+    .split .hud { flex-wrap: nowrap; gap: .6rem; }
+    .split .hud dt { font-size: .85rem; }
+    .split .panel .characters { gap: .5rem; }
 }
 @media (max-width: 600px) {
     .answer { font-size: .85rem; border-width: 2px; border-radius: 7px; }
