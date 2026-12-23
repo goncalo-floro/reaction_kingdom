@@ -5,24 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reaction Kingdom</title>
     <meta name="description" content="Jogo medieval de reflexos e raciocínio rápido, para um ou dois jogadores.">
-    <meta name="theme-color" content="#f7f0d9">
-    <link rel="icon" href="assets/rei/rei.png">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="torch left"></div>
+    <div class="torch right"></div>
     <div class="page">
         <header class="site-header">
-            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
             <nav aria-label="Principal">
-                <a href="index.html" aria-current="page">Menu</a>
-                <a href="instructions.html">Instruções</a>
-                <a href="play.html">Jogar</a>
+                <a href="index.html" aria-current="page"><i class="icon i-castelo"></i> Menu</a>
+                <a href="instructions.html"><i class="icon i-pergaminho"></i> Instruções</a>
+                <a href="play.html"><i class="icon i-espadas"></i> Jogar</a>
             </nav>
             <button type="button" class="music" data-music></button>
         </header>
 
         <main>
             <section class="hero">
+                <h1>Reaction Kingdom</h1>
                 <div class="stage">
                     <img src="assets/rei/rei.png" alt="Rei">
                     <img src="assets/princesa/princesa.png" alt="Princesa">
@@ -31,17 +35,19 @@
                     <img src="assets/aldeao/aldeao.png" alt="Aldeão">
                 </div>
                 <div class="hero-text">
-                    <h1>Reaction Kingdom</h1>
                     <p>Dez rondas, duas regras e um relógio que não para. Quão rápido consegues responder?</p>
                     <div class="actions">
-                        <a class="btn main" href="play.html">Jogar</a>
-                        <a class="btn" href="instructions.html">Aprender as regras</a>
+                        <a class="btn main" href="play.html"><i class="icon i-espadas"></i> Jogar</a>
+                        <a class="btn" href="instructions.html"><i class="icon i-pergaminho"></i> Aprender as regras</a>
                     </div>
                 </div>
             </section>
         </main>
 
-        <footer class="site-footer">Tudo se resume ao tempo</footer>
+        <footer class="site-footer">
+            <p>Tudo se resume ao tempo</p>
+            <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </footer>
     </div>
 
     <script src="js/music.js"></script>

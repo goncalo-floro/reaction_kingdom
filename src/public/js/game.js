@@ -30,8 +30,15 @@ function imagem(personagem, cor) {
 /**
  * Regra 1 (igualdade): uma das personagens tem a cor original, e é a resposta.
  * Regra 2 (exclusão): nenhuma tem; a resposta é a única cuja forma e cor não aparecem.
+ * A ordem no ecrã é ao acaso, para a posição não denunciar a resposta.
  */
 function gerarRonda() {
+    const ronda = criarRonda();
+    if (Math.random() < 0.5) ronda.mostradas.reverse();
+    return ronda;
+}
+
+function criarRonda() {
     const igualdade = Math.random() < 0.5;
     const a = aoCalhas(ORDEM);
     let b = aoCalhas(ORDEM);

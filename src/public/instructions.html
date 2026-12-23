@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Instruções - Reaction Kingdom</title>
     <meta name="description" content="As duas regras do Reaction Kingdom, com exemplos.">
-    <meta name="theme-color" content="#f7f0d9">
-    <link rel="icon" href="assets/rei/rei.png">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="torch left"></div>
+    <div class="torch right"></div>
     <div class="page">
         <header class="site-header">
-            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
             <nav aria-label="Principal">
-                <a href="index.html">Menu</a>
-                <a href="instructions.html" aria-current="page">Instruções</a>
-                <a href="play.html">Jogar</a>
+                <a href="index.html"><i class="icon i-castelo"></i> Menu</a>
+                <a href="instructions.html" aria-current="page"><i class="icon i-pergaminho"></i> Instruções</a>
+                <a href="play.html"><i class="icon i-espadas"></i> Jogar</a>
             </nav>
             <button type="button" class="music" data-music></button>
         </header>
@@ -26,8 +29,8 @@
             <p class="lead">Em cada ronda aparecem duas personagens. Descobre qual das cinco é a resposta, o mais depressa que conseguires.</p>
 
             <section class="section">
-                <h2>Decora as cores originais</h2>
-                <ul class="originals">
+                <h2><i class="icon i-coroa"></i> Decora as cores originais</h2>
+                <ul class="originals card">
                     <li><img src="assets/rei/rei.png" alt=""><strong>Rei</strong><span>vermelho</span></li>
                     <li><img src="assets/princesa/princesa.png" alt=""><strong>Princesa</strong><span>azul</span></li>
                     <li><img src="assets/bruxa/bruxa.png" alt=""><strong>Bruxa</strong><span>roxo</span></li>
@@ -38,7 +41,7 @@
 
             <div class="cards section">
                 <section class="card rule">
-                    <h2>Regra 1: Igualdade</h2>
+                    <h2><i class="icon i-escudo"></i> Regra 1: Igualdade</h2>
                     <p>Se uma das duas personagens tem a sua cor original, é ela a resposta. Esta regra vem sempre primeiro.</p>
                     <div class="stage">
                             <figure class="character">
@@ -53,7 +56,7 @@
                     <p class="answer-line"><strong>Resposta: Princesa.</strong> Está de azul, a sua cor original.</p>
                 </section>
                 <section class="card rule">
-                    <h2>Regra 2: Exclusão</h2>
+                    <h2><i class="icon i-partido"></i> Regra 2: Exclusão</h2>
                     <p>Se nenhuma tem a cor original, a resposta é a personagem que não aparece, nem em forma nem em cor.</p>
                     <div class="stage">
                             <figure class="character">
@@ -69,17 +72,20 @@
                 </section>
             </div>
 
-            <section class="section">
-                <h2>Só o tempo conta</h2>
+            <section class="section card">
+                <h2><i class="icon i-ampulheta"></i> Só o tempo conta</h2>
                 <p>O jogo tem 10 rondas e o relógio não para entre elas. Se errares, ficas 3 segundos sem poder responder. O objetivo é acabar no menor tempo possível.</p>
             </section>
 
             <div class="actions section">
-                <a class="btn main" href="play.html">Jogar</a>
+                <a class="btn main" href="play.html"><i class="icon i-espadas"></i> Jogar</a>
             </div>
         </main>
 
-        <footer class="site-footer">Tudo se resume ao tempo</footer>
+        <footer class="site-footer">
+            <p>Tudo se resume ao tempo</p>
+            <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </footer>
     </div>
 
     <script src="js/music.js"></script>

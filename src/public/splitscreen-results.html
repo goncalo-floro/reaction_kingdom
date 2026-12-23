@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Resultados - Reaction Kingdom</title>
     <meta name="description" content="Quem foi o mais rápido?">
-    <meta name="theme-color" content="#f7f0d9">
-    <link rel="icon" href="assets/rei/rei.png">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="results wide">
         <div class="game-bar">
-            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
             <button type="button" class="music" data-music></button>
         </div>
         <div class="winner-line">
-            <img src="assets/rei/rei.png" alt="">
+            <i class="icon i-louro"></i>
             <p>Vitória de</p>
             <h1 id="vencedor"></h1>
         </div>
@@ -24,23 +25,23 @@
             <section class="card player-card p1" id="player1">
                 <h2 class="player-name" data-nome></h2>
                 <dl>
-                    <div><dt>Tempo</dt><dd data-tempo></dd></div>
-                    <div><dt>Precisão</dt><dd data-precisao></dd></div>
-                    <div><dt>Erros</dt><dd data-erros></dd></div>
+                    <div><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo></dd></div>
+                    <div><dt><i class="icon i-alvo"></i> Precisão</dt><dd data-precisao></dd></div>
+                    <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros></dd></div>
                 </dl>
             </section>
             <section class="card player-card p2" id="player2">
                 <h2 class="player-name" data-nome></h2>
                 <dl>
-                    <div><dt>Tempo</dt><dd data-tempo></dd></div>
-                    <div><dt>Precisão</dt><dd data-precisao></dd></div>
-                    <div><dt>Erros</dt><dd data-erros></dd></div>
+                    <div><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo></dd></div>
+                    <div><dt><i class="icon i-alvo"></i> Precisão</dt><dd data-precisao></dd></div>
+                    <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros></dd></div>
                 </dl>
             </section>
         </div>
         <div class="actions">
-            <button type="button" class="btn main" id="jogar-novamente">Jogar novamente</button>
-            <a class="btn" href="play.html">Menu</a>
+            <button type="button" class="btn main" id="jogar-novamente"><i class="icon i-repetir"></i> Jogar novamente</button>
+            <a class="btn" href="play.html"><i class="icon i-castelo"></i> Menu</a>
         </div>
     </main>
 

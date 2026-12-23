@@ -47,4 +47,6 @@ tests/            testes das regras
 npm test
 ```
 
-Os tipos de letra Cinzel e Alegreya usam a licença SIL OFL (em `src/public/fonts/`).
+## Créditos
+
+Ícones de [game-icons.net](https://game-icons.net) (Lorc, Delapouite e outros), com licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Os tipos de letra Cinzel e Alegreya usam a licença SIL OFL (em `src/public/fonts/`).

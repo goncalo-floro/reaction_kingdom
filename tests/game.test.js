@@ -9,6 +9,7 @@ const original = m => m.cor === PERSONAGENS[m.personagem].original;
 
 test('todas as rondas seguem as regras e têm uma só resposta', () => {
     let igualdade = 0;
+    let esquerda = 0;
     for (let i = 0; i < 20000; i++) {
         const { mostradas, resposta } = gerarRonda();
         const [a, b] = mostradas;
@@ -17,6 +18,7 @@ test('todas as rondas seguem as regras e têm uma só resposta', () => {
         const comOriginal = mostradas.filter(original);
         if (comOriginal.length) {
             igualdade++;
+            if (resposta === a.personagem) esquerda++;
             assert.equal(comOriginal.length, 1);
             assert.equal(resposta, comOriginal[0].personagem);
         } else {
@@ -25,6 +27,7 @@ test('todas as rondas seguem as regras e têm uma só resposta', () => {
         }
     }
     assert.ok(igualdade > 9000 && igualdade < 11000, 'as duas regras aparecem metade das vezes');
+    assert.ok(Math.abs(esquerda / igualdade - 0.5) < 0.03, 'na regra 1, a resposta está tantas vezes à esquerda como à direita');
 });
 
 test('existem todas as imagens', () => {

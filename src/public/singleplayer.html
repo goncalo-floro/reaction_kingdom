@@ -5,22 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Single Player - Reaction Kingdom</title>
     <meta name="description" content="Dez rondas contra o relógio.">
-    <meta name="theme-color" content="#f7f0d9">
-    <link rel="icon" href="assets/rei/rei.png">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="game" id="jogo">
         <div class="game-bar">
-            <a class="btn small" href="play.html">Voltar</a>
+            <a class="btn small" href="play.html"><i class="icon i-porta"></i> Voltar</a>
             <span class="title">Qual é a personagem correta?</span>
             <button type="button" class="music" data-music></button>
         </div>
         <section class="panel">
             <dl class="hud">
-                <div><dt>Ronda</dt><dd data-ronda>1/10</dd></div>
-                <div><dt>Erros</dt><dd data-erros>0</dd></div>
-                <div class="clock"><dt>Tempo</dt><dd data-tempo>00:00.0</dd></div>
+                <div><dt><i class="icon i-estandarte"></i> Ronda</dt><dd data-ronda>1/10</dd></div>
+                <div><dt><i class="icon i-partido"></i> Erros</dt><dd data-erros>0</dd></div>
+                <div class="clock"><dt><i class="icon i-ampulheta"></i> Tempo</dt><dd data-tempo>00:00.0</dd></div>
             </dl>
             <progress data-progresso max="10" value="1" aria-label="Progresso"></progress>
             <div class="stage">
@@ -32,19 +33,20 @@
     </main>
 
     <main class="results" id="resultados" hidden>
+        <i class="icon crest i-trofeu"></i>
         <h1 id="titulo-resultados" tabindex="-1">Resultados</h1>
         <div class="card">
             <p class="big-time" id="tempo-final"></p>
             <dl class="facts">
-                <div><dt>Precisão</dt><dd id="precisao"></dd></div>
-                <div><dt>Tentativas</dt><dd id="tentativas"></dd></div>
+                <div><dt><i class="icon i-alvo"></i> Precisão</dt><dd id="precisao"></dd></div>
+                <div><dt><i class="icon i-espadas"></i> Tentativas</dt><dd id="tentativas"></dd></div>
             </dl>
-            <h2>Os teus melhores tempos</h2>
+            <h2><i class="icon i-trofeu"></i> Os teus melhores tempos</h2>
             <ol class="records" id="recordes"></ol>
         </div>
         <div class="actions">
-            <button type="button" class="btn main" id="jogar-novamente">Jogar novamente</button>
-            <a class="btn" href="play.html">Menu</a>
+            <button type="button" class="btn main" id="jogar-novamente"><i class="icon i-repetir"></i> Jogar novamente</button>
+            <a class="btn" href="play.html"><i class="icon i-castelo"></i> Menu</a>
         </div>
     </main>
 

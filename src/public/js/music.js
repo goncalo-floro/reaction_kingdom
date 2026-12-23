@@ -23,7 +23,6 @@
     window.addEventListener('pagehide', () => sessao.guardar(`music-${faixa}`, audio.currentTime));
 
     const botao = document.querySelector('[data-music]');
-    const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
     function mostrar() {
         botao.setAttribute('aria-pressed', String(ligada));
         botao.setAttribute('aria-label', 'Música');
@@ -38,7 +37,7 @@
         if (ligada) audio.play().then(largar, () => { /* ainda bloqueado: tenta na próxima interação */ });
     }
 
-    botao.innerHTML = ICONE;
+    botao.innerHTML = '<i class="icon i-lira"></i>';
     botao.addEventListener('click', () => {
         ligada = !ligada;
         try { localStorage.setItem('music', ligada ? 'on' : 'off'); } catch { /* sem armazenamento */ }

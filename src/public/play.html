@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jogar - Reaction Kingdom</title>
     <meta name="description" content="Escolhe entre Single Player e Split Screen.">
-    <meta name="theme-color" content="#f7f0d9">
-    <link rel="icon" href="assets/rei/rei.png">
+    <meta name="theme-color" content="#183a3c">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="torch left"></div>
+    <div class="torch right"></div>
     <div class="page">
         <header class="site-header">
-            <a class="logo" href="index.html">Reaction Kingdom</a>
+            <a class="logo" href="index.html"><i class="icon i-coroa"></i> Reaction Kingdom</a>
             <nav aria-label="Principal">
-                <a href="index.html">Menu</a>
-                <a href="instructions.html">Instruções</a>
-                <a href="play.html" aria-current="page">Jogar</a>
+                <a href="index.html"><i class="icon i-castelo"></i> Menu</a>
+                <a href="instructions.html"><i class="icon i-pergaminho"></i> Instruções</a>
+                <a href="play.html" aria-current="page"><i class="icon i-espadas"></i> Jogar</a>
             </nav>
             <button type="button" class="music" data-music></button>
         </header>
@@ -25,28 +28,30 @@
             <h1>Escolhe o modo de jogo</h1>
             <div class="cards section">
                 <section class="card mode">
+                    <i class="icon emblem i-elmo"></i>
                     <h2>Single Player</h2>
                     <p>Joga sozinho e melhora os teus tempos de reação.</p>
                     <ul>
                         <li>10 rondas por jogo</li>
                         <li>Os teus 5 melhores tempos ficam guardados</li>
                     </ul>
-                    <a class="btn main" href="singleplayer.html">Jogar sozinho</a>
+                    <a class="btn main" href="singleplayer.html"><i class="icon i-elmo"></i> Jogar sozinho</a>
                 </section>
                 <section class="card mode">
+                    <i class="icon emblem i-espadas"></i>
                     <h2>Split Screen</h2>
                     <p>Dois jogadores no mesmo computador, cada um com as suas teclas.</p>
                     <ul>
                         <li>10 rondas para cada um</li>
                         <li>Ganha quem terminar em menos tempo</li>
                     </ul>
-                    <a class="btn main" href="splitscreen-setup.html">Jogar a dois</a>
+                    <a class="btn main" href="splitscreen-setup.html"><i class="icon i-espadas"></i> Jogar a dois</a>
                 </section>
             </div>
             <p class="soon">O multiplayer online está em desenvolvimento.</p>
 
             <section class="section">
-                <h2>Controlos</h2>
+                <h2><i class="icon i-escudo"></i> Controlos</h2>
                 <table class="keys">
                     <thead>
                         <tr><th scope="col">Personagem</th><th scope="col">Sozinho e Jogador 1</th><th scope="col">Jogador 2</th></tr>
@@ -82,7 +87,10 @@
             </section>
         </main>
 
-        <footer class="site-footer">Tudo se resume ao tempo</footer>
+        <footer class="site-footer">
+            <p>Tudo se resume ao tempo</p>
+            <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </footer>
     </div>
 
     <script src="js/music.js"></script>
