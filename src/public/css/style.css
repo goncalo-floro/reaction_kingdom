@@ -154,7 +154,8 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .answer::before, .answer::after { content: ""; position: absolute; z-index: -1; inset: 0 3px; background: var(--edge); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
 .answer::after { inset: 0 6px 4px; background: var(--cloth); }
 .answer img { height: clamp(54px, 13vh, 110px); max-width: 100%; object-fit: contain; }
-.answer:hover:not(:disabled, .correct, .incorrect) { --edge: var(--gold-light); --cloth: #fffaf0; }
+/* Só com rato: num ecrã tátil, o último botão tocado ficava destacado na ronda seguinte */
+@media (hover: hover) { .answer:hover:not(:disabled, .correct, .incorrect) { --edge: var(--gold-light); } }
 .answer:disabled { cursor: not-allowed; }
 .answer:disabled:not(.incorrect) { filter: grayscale(.7) brightness(.62); }
 .answer.correct { --edge: #b9efc4; --cloth: var(--right); color: #fff; }
