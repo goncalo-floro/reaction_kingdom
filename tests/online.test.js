@@ -4,7 +4,7 @@ const { TOTAL_RONDAS } = Object.assign(globalThis, { TOTAL_RONDAS: 10 });
 const guardado = {};
 globalThis.ler = chave => guardado[chave] ?? null;
 globalThis.guardar = (chave, valor) => { guardado[chave] = valor; };
-const { BOTS, PONTOS_MAXIMOS, lerPerfil, registarPartida, variacao, titulo, escolherBot, ritmoDoBot } = require('../src/public/js/elo.js');
+const { apagarPontosAntigos, BOTS, PONTOS_MAXIMOS, lerPerfil, registarPartida, variacao, titulo, escolherBot, ritmoDoBot } = require('../src/public/js/elo.js');
 const { ordenar } = require('../src/public/js/classificacao.js');
 
 test('pontos como no xadrez', () => {
@@ -32,9 +32,10 @@ test('os bots demoram 2:30, 1:40 e 0:40', () => {
 });
 
 test('limites de pontos e batota', () => {
-    const chave = 'rankedPerfil';
+    const chave = 'rankedPerfil2';
     const pontos = n => { guardado[chave] = { pontos: n, vitorias: 3, derrotas: 1 }; };
-    assert.equal(lerPerfil().pontos, 500);
+    assert.equal(lerPerfil().pontos, 0);
+    assert.equal(registarPartida(0, false), 0, 'com 0 pontos não se perde mais');
 
     pontos(995);
     assert.equal(registarPartida(900, true), 5, 'só ganha até ao máximo');
@@ -64,6 +65,17 @@ test('limites de pontos e batota', () => {
     }
     registarPartida(0, true);
     assert.deepEqual(lerPerfil(), { pontos: 16, vitorias: 1, derrotas: 0, seguidas: 0, porPerder: 0, batota: false });
+});
+
+test('os pontos antigos são apagados uma só vez', () => {
+    for (const chave of Object.keys(guardado)) delete guardado[chave];
+    Object.assign(guardado, { rankedPerfil: { pontos: 532 }, rankedPendente: { pontos: 500 } });
+    apagarPontosAntigos();
+    assert.equal(lerPerfil().pontos, 0);
+    assert.equal(guardado.rankedPendente, null);
+    registarPartida(0, true);
+    apagarPontosAntigos();
+    assert.equal(lerPerfil().pontos, 16, 'os pontos novos ficam');
 });
 
 test('ordem da classificação', () => {

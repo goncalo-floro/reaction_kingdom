@@ -1,9 +1,10 @@
 // Pontos do rank, como no xadrez (Elo), e os três bots.
 const PONTOS_MAXIMOS = 1000;
-const PONTOS_INICIAIS = 500;
+const PONTOS_INICIAIS = 0;
 const PONTOS_MINIMOS = 0;
 const DERROTAS_PARA_DESCER = 3; // seguidas, para deixar de ser Grandmaster
-const PERFIL = 'rankedPerfil';
+const PERFIL = 'rankedPerfil2';
+const CHAVES_ANTIGAS = ['ranked', 'rankedPerfil']; // de quando se começava com 1000 e com 500
 const FATOR_K = 32; // o máximo que se ganha ou perde numa partida
 
 const BOTS = [
@@ -38,6 +39,12 @@ function ritmoDoBot(bot) {
         soma += parte;
         return i === TOTAL_RONDAS - 1 ? bot.tempo : Math.round(bot.tempo * soma / total);
     });
+}
+
+/** Quem jogou com a pontuação antiga recomeça do zero, uma só vez. */
+function apagarPontosAntigos() {
+    if (!CHAVES_ANTIGAS.some(chave => ler(chave))) return;
+    for (const chave of [...CHAVES_ANTIGAS, 'rankedPendente']) guardar(chave, null);
 }
 
 /** Jogando é impossível passar do máximo: só alterando os pontos à mão. */
@@ -92,4 +99,4 @@ function registarPartida(pontosDele, venci) {
     return pontos - perfil.pontos;
 }
 
-if (typeof module !== 'undefined') module.exports = { DERROTAS_PARA_DESCER, PONTOS_MAXIMOS, PONTOS_INICIAIS, lerPerfil, registarPartida, pontosImpossiveis, BOTS, variacao, titulo, escolherBot, ritmoDoBot };
+if (typeof module !== 'undefined') module.exports = { apagarPontosAntigos, DERROTAS_PARA_DESCER, PONTOS_MAXIMOS, PONTOS_INICIAIS, lerPerfil, registarPartida, pontosImpossiveis, BOTS, variacao, titulo, escolherBot, ritmoDoBot };

@@ -278,13 +278,18 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .split .answer img { height: 44px; }
     .split .panel .stage { padding: .4rem .5rem .3rem; border-width: 3px; }
     .split .state { top: .2rem; }
-    .split .character figcaption { flex-wrap: nowrap; white-space: nowrap; font-size: .85rem; gap: .4rem; padding: 0 .4rem; }
+    .split .character figcaption { flex-wrap: nowrap; white-space: nowrap; font-size: min(.85rem, 3.6vw); gap: .35rem; padding: 0 .4rem; }
     .split .hud { flex-wrap: nowrap; gap: .6rem; }
-    .split .hud dt { font-size: .85rem; }
-    .split .panel .characters { gap: .5rem; }
+    /* Só os ícones, para caber o nome do jogador */
+    .split .hud dt { font-size: 0; }
+    .split .hud dt .icon { display: inline-block; font-size: 1.1rem; }
+    .split .player-name { flex: 1 1 auto; min-width: 0; }
+    .split .answer { font-size: min(.85rem, 3.4vw); }
 }
 @media (max-width: 600px) {
-    .answer { font-size: .85rem; }
+    .answer { font-size: min(.85rem, 3.4vw); }
+    .panel .characters { gap: .3rem; }
+    .panel .character { flex: 1 1 0; }
     .site-header { padding-inline: 1.7rem; justify-content: center; }
     .site-header nav a { padding-inline: .4rem; }
     .site-header nav { order: 1; width: 100%; justify-content: center; }
@@ -292,7 +297,7 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .hud { gap: .2rem .8rem; }
     .hud dd { font-size: 1.05rem; }
     .hud dt { font-size: .95rem; }
-    .player-name { font-size: 1rem; }
+    .player-name { font-size: min(1rem, 4.4vw); }
     .card { padding: 0; }
     .hud dt .icon { display: none; }
     .keys { font-size: 1rem; }
@@ -300,7 +305,7 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .keys tbody th span { gap: .4rem; }
     .keys img { width: 36px; height: 40px; }
     .keys kbd { padding-inline: .35rem; }
-    .panel .character figcaption { font-size: .95rem; padding: .1rem .5rem; }
+    .panel .character figcaption { font-size: min(.9rem, 3.9vw); padding: .1rem .4rem; gap: .35rem; }
     .game-bar .title { font-size: 1rem; }
     .key-list kbd { min-width: 0; padding-inline: .3rem; font-size: .8rem; }
 }
@@ -330,6 +335,9 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .split .hud { flex-wrap: nowrap; gap: .6rem; }
     .split .hud dt { font-size: .85rem; }
     .split .hud dd, .split .player-name { font-size: 1rem; }
+    .split .hud dt { font-size: 0; }
+    .split .hud dt .icon { display: inline-block; font-size: 1.1rem; }
+    .split .player-name { flex: 1 1 auto; min-width: 0; }
     .split .panel { padding: .2rem .5rem .4rem; }
     .split .panel .stage { padding: .2rem .4rem; }
     .split .character figcaption { flex-wrap: nowrap; white-space: nowrap; font-size: .8rem; gap: .4rem; padding: 0 .4rem; margin-top: .1rem; }

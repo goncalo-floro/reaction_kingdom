@@ -343,6 +343,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) window.locat
 ligarTeclado([jogador], sair);
 carregarImagens();
 
+apagarPontosAntigos();
 const pendente = ler('rankedPendente');
 if (pendente && Number.isInteger(pendente.pontos)) {
     const perdidos = registarPartida(pendente.pontos, false);
