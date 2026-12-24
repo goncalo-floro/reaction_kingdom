@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rank - Reaction Kingdom</title>
-    <meta name="description" content="Joga contra um adversário ao acaso e ganha pontos.">
+    <meta name="description" content="Joga contra um adversário do teu nível e ganha pontos.">
     <meta name="theme-color" content="#183a3c">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/icons.css">
@@ -27,7 +27,7 @@
         <main>
             <form id="inicio">
                 <h1>Rank</h1>
-                <p class="lead">Um contra um com um adversário ao acaso. Quem acabar primeiro as 10 rondas ganha pontos.</p>
+                <p class="lead">Um contra um com alguém do teu nível, se houver. Quem acabar primeiro as 10 rondas ganha pontos.</p>
                 <p class="notice" id="aviso" role="status"></p>
                 <p class="notice cheat" id="batota" role="alert" hidden><strong>Batota detetada!</strong> Os teus pontos foram alterados para mais do que o máximo, por isso ficaste com 0.</p>
                 <div class="card rating rank-card">
@@ -52,7 +52,13 @@
                 <i class="icon i-ampulheta" id="ampulheta"></i>
                 <h1>À procura de um adversário</h1>
                 <p class="search-time" id="tempo-procura"></p>
-                <p class="lead">Se ninguém aparecer num minuto, jogas contra um bot.</p>
+                <div class="card search-range">
+                    <p class="range" id="faixa"></p>
+                    <div class="ruler" aria-hidden="true"><span class="band" id="regua-faixa"></span><span class="me" id="regua-eu"></span></div>
+                    <p id="procura-texto" role="status"></p>
+                    <p id="procura-seguir"></p>
+                    <p id="procura-espreita" role="note"></p>
+                </div>
                 <button type="button" class="btn" id="cancelar"><i class="icon i-porta"></i> Cancelar</button>
             </section>
 
@@ -112,6 +118,7 @@
     <script src="js/rede.js"></script>
     <script src="js/classificacao.js"></script>
     <script src="js/elo.js"></script>
+    <script src="js/fila.js"></script>
     <script src="js/ranked.js"></script>
     <script src="js/music.js"></script>
 </body>

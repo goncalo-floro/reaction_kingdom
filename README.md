@@ -9,7 +9,7 @@ Jogo medieval de reflexos e raciocínio rápido. O objetivo é responder correta
 - **Single Player:** 10 rondas contra o relógio. Os teus 5 melhores tempos ficam guardados no browser.
 - **Split Screen:** dois jogadores no mesmo computador, cada um com as suas teclas.
 - **Salas online:** até 8 amigos, com um código ou um link, e a classificação a mudar em direto.
-- **Rank:** um contra um com um adversário ao acaso. Ganhas ou perdes pontos como no xadrez (Elo), entre 0 e 1000. Todos começam com 0, e quem chega aos 1000 é Grandmaster, até perder 3 vezes seguidas. Se ninguém aparecer num minuto, jogas contra um de três bots, que demoram 2:30, 1:40 ou 0:40.
+- **Rank:** um contra um com alguém do teu nível. A procura começa em 200 pontos de diferença e alarga mais 200 a cada 10 segundos. Ganhas ou perdes pontos como no xadrez (Elo), entre 0 e 1000. Todos começam com 0, e quem chega aos 1000 é Grandmaster, até perder 3 vezes seguidas. Se ninguém aparecer num minuto, jogas contra um de três bots, que demoram 2:30, 1:40 ou 0:40.
 
 | Personagem | Sozinho, online e Jogador 1 | Jogador 2 |
 |---|---|---|

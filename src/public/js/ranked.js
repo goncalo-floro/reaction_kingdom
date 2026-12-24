@@ -1,15 +1,11 @@
 // Rank: um contra um com um adversário ao acaso. Quem acabar primeiro ganha, e a partida termina logo.
-const PROCURA_MAXIMA = 60000; // ms até entrar um bot
-const LUGARES_FILA = 3; // se o primeiro lugar da fila estiver preso, usa-se o seguinte
-const TEMPO_TENTATIVA = 8000;
 const TEMPO_CONFIRMAR = 2000;
 const CONTAGEM = 3; // segundos
 
 const $ = id => document.getElementById(id);
 const ecras = ['inicio', 'procura', 'jogo', 'resultados'];
-const pausa = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-let procura = 0; // muda para cancelar a procura em curso
+let fila = null; // a procura em curso
 let peer = null;
 let relogioProcura = null;
 let contagem = null;
@@ -36,18 +32,6 @@ function mostrarPerfil() {
 }
 
 // ---------- procurar adversário ----------
-// Não há servidor com uma lista de jogadores. Há lugares com nomes combinados: quem encontra um
-// livre ocupa-o e espera; quem o encontra ocupado liga-se a quem lá está.
-const nomeLugar = lugar => `${PREFIXO}rank-${lugar}`;
-
-function ocuparLugar(lugar) {
-    return new Promise((resolve, reject) => {
-        const novo = peer = criarPeer(nomeLugar(lugar));
-        novo.on('open', () => resolve(novo));
-        novo.on('error', erro => erro.type === 'unavailable-id' ? resolve(null) : reject(erro));
-    });
-}
-
 function saudacao() {
     return { tipo: 'ola', nome: lerMeuNome($('nome')), pontos: lerPerfil().pontos };
 }
@@ -58,102 +42,45 @@ function rivalDe(dados) {
     return { nome, pontos: inteiro(dados.pontos, PONTOS_MINIMOS, PONTOS_MAXIMOS) ? dados.pontos : PONTOS_INICIAIS };
 }
 
-/** Espera no lugar por alguém. Devolve a partida, ou null se passar o tempo. */
-function esperarNoLugar(este, tempo) {
-    return new Promise(resolve => {
-        let escolhida = null;
-        const limite = Number.isFinite(tempo) ? setTimeout(() => { if (!escolhida) resolve(null); }, tempo) : null;
-        este.on('connection', conn => {
-            const ligacao = new Ligacao(conn, {
-                aoReceber: (dados, l) => {
-                    if (escolhida) return l === escolhida && l.aoMensagem?.(dados);
-                    if (dados.tipo !== 'ola') return;
-                    escolhida = l;
-                    clearTimeout(limite);
-                    l.enviar(saudacao());
-                    este.disconnect(); // liberta o lugar; a ligação ao adversário continua
-                    resolve({ ligacao: l, anfitriao: true, rival: rivalDe(dados) });
-                },
-                aoFechar: (motivo, l) => l.aoPerder?.(motivo)
-            });
-            if (escolhida) ligacao.sair();
-        });
-    });
-}
-
-/** Liga-se a quem está no lugar. Devolve a partida, ou null se não der. */
-function ligarAoLugar(lugar) {
-    return new Promise((resolve, reject) => {
-        const novo = peer = criarPeer();
-        let aceite = false;
-        novo.on('error', erro => erro.type === 'peer-unavailable' ? resolve(null) : aceite || reject(erro));
-        novo.on('open', () => {
-            const ligacao = new Ligacao(novo.connect(nomeLugar(lugar), { reliable: true, serialization: 'json' }), {
-                tempo: TEMPO_TENTATIVA,
-                aoAbrir: l => {
-                    l.enviar(saudacao());
-                    setTimeout(() => { if (!aceite) l.terminar('falhou'); }, 3000); // já tinha outro adversário
-                },
-                aoReceber: (dados, l) => {
-                    if (aceite) return l.aoMensagem?.(dados);
-                    if (dados.tipo !== 'ola') return;
-                    aceite = true;
-                    resolve({ ligacao: l, anfitriao: false, rival: rivalDe(dados) });
-                },
-                aoFechar: (motivo, l) => aceite ? l.aoPerder?.(motivo) : resolve(null)
-            });
-        });
-    });
-}
-
-async function encontrarAdversario(esta) {
-    const valida = () => esta === procura;
-    while (valida()) {
-        try {
-            for (let lugar = 1; lugar <= LUGARES_FILA && valida(); lugar++) {
-                const livre = await ocuparLugar(lugar);
-                if (!valida()) return livre?.destroy();
-                // Quem espera num lugar secundário volta de vez em quando ao primeiro, para se encontrarem todos.
-                const achada = livre
-                    ? await esperarNoLugar(livre, lugar === 1 ? Infinity : 8000 + Math.random() * 6000)
-                    : await ligarAoLugar(lugar);
-                if (achada) return valida() ? achada : achada.ligacao.sair();
-                peer?.destroy();
-                if (livre) break;
-            }
-            await pausa(300 + Math.random() * 900);
-        } catch {
-            peer?.destroy();
-            await pausa(3000); // sem servidor: volta a tentar até entrar o bot
-        }
-    }
-}
-
 function pararProcura() {
-    procura++;
     clearInterval(relogioProcura);
+    fila?.cancelar();
+    fila = null;
+}
+
+function escrever(id, texto) {
+    if ($(id).textContent !== texto) $(id).textContent = texto; // sem repetir avisos aos leitores de ecrã
+}
+
+function mostrarProcura(esta) {
+    const { de, ate, faixa, texto, aSeguir, espreita } = descreverProcura(esta.eu, esta.espera, esta.outros);
+    escrever('tempo-procura', `${Math.floor(esta.espera / 60000)}:${String(Math.floor(esta.espera / 1000) % 60).padStart(2, '0')}`);
+    escrever('faixa', faixa);
+    escrever('procura-texto', texto);
+    escrever('procura-seguir', aSeguir);
+    escrever('procura-espreita', espreita);
+    const percentagem = pontos => `${pontos / PONTOS_MAXIMOS * 100}%`;
+    $('regua-faixa').style.left = percentagem(de);
+    $('regua-faixa').style.right = percentagem(PONTOS_MAXIMOS - ate);
+    $('regua-eu').style.left = percentagem(esta.eu);
 }
 
 async function procurar() {
     largarPartida();
     pararProcura();
     lerMeuNome($('nome'));
-    const esta = procura;
-    const inicio = Date.now();
+    const esta = fila = new Fila(lerPerfil().pontos, saudacao);
     const relogio = () => {
-        const passou = Date.now() - inicio;
-        $('tempo-procura').textContent = `${Math.floor(passou / 60000)}:${String(Math.floor(passou / 1000) % 60).padStart(2, '0')}`;
-        if (passou < PROCURA_MAXIMA) return;
+        if (esta.espera < PROCURA_MAXIMA) return mostrarProcura(esta);
         pararProcura();
-        destruirPeer(peer);
-        peer = null;
         contraBot(escolherBot(lerPerfil().pontos));
     };
     relogio();
     relogioProcura = setInterval(relogio, 250);
     mostrar('procura');
-    const achada = await encontrarAdversario(esta);
-    if (!achada || esta !== procura) return;
+    const achada = await esta.procurar();
+    if (esta !== fila) return achada.ligacao.sair();
+    peer = esta.peer;
     pararProcura();
     contraJogador(achada);
 }
