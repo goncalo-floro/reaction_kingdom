@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const ecras = ['inicio', 'procura', 'jogo', 'resultados'];
 
 let fila = null; // a procura em curso
-let peer = null;
+let rede = null; // a fila que deu a partida em curso: é dela a ligação ao adversário
 let relogioProcura = null;
 let contagem = null;
 let partida = null; // { rival, eu, ligacao, anfitriao, decidida, ... }
@@ -59,6 +59,7 @@ function mostrarProcura(esta) {
     escrever('procura-texto', texto);
     escrever('procura-seguir', aSeguir);
     escrever('procura-espreita', espreita);
+    escrever('procura-rede', esta.semServidor ? 'O servidor principal não responde. Estamos a procurar pela reserva.' : '');
     const percentagem = pontos => `${pontos / PONTOS_MAXIMOS * 100}%`;
     $('regua-faixa').style.left = percentagem(de);
     $('regua-faixa').style.right = percentagem(PONTOS_MAXIMOS - ate);
@@ -79,8 +80,8 @@ async function procurar() {
     relogioProcura = setInterval(relogio, 250);
     mostrar('procura');
     const achada = await esta.procurar();
-    if (esta !== fila) return achada.ligacao.sair();
-    peer = esta.peer;
+    if (esta !== fila) return esta.largar();
+    rede = esta;
     pararProcura();
     contraJogador(achada);
 }
@@ -245,8 +246,8 @@ function largarPartida() {
     partida?.relogios.forEach(clearTimeout);
     partida?.ligacao?.sair();
     partida = null;
-    destruirPeer(peer);
-    peer = null;
+    rede?.largar();
+    rede = null;
 }
 
 // ---------- botões ----------
@@ -265,7 +266,8 @@ $('cancelar').addEventListener('click', () => {
     mostrar('inicio');
 });
 $('outra').addEventListener('click', procurar);
-window.addEventListener('pagehide', () => { pararProcura(); largarPartida(); });
+// O Trystero desliga-se no beforeunload: o aviso ao adversário tem de sair antes disso.
+for (const evento of ['beforeunload', 'pagehide']) window.addEventListener(evento, () => { pararProcura(); largarPartida(); });
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
 ligarTeclado([jogador], sair);
 carregarImagens();

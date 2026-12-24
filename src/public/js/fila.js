@@ -8,6 +8,8 @@ const TEMPO_ALARGAR = 10000; // ...a cada 10 segundos
 const LUGARES_FILA = 10;
 const REVER_LUGARES = 5000; // de quanto em quanto tempo se procura gente nova nos lugares anteriores
 const TEMPO_DESAFIO = 4000;
+const TEMPO_SERVIDOR = 6000; // ms à espera do servidor do PeerJS
+const ENTRAR_NA_RESERVA = 15000; // ms sem adversário até procurar também pela reserva
 
 const alcance = espera => Math.min(PONTOS_MAXIMOS, ALCANCE_INICIAL + ALCANCE_EXTRA * Math.floor(espera / TEMPO_ALARGAR));
 const combinam = (a, b) => Math.abs(a.pontos - b.pontos) <= Math.min(alcance(a.espera), alcance(b.espera));
@@ -50,7 +52,9 @@ class Fila {
         this.eu = pontos;
         this.saudacao = saudacao;
         this.inicio = Date.now();
-        this.ligacoes = new Map(); // ligação -> { lugar, rival, desde }
+        this.id = Math.random().toString(36).slice(2);
+        this.ligacoes = new Map(); // ligação -> { lugar, id, rival, desde }
+        this.semServidor = false; // o PeerJS não responde
         this.trancada = null; // a ligação com quem estou a combinar a partida
         this.acabou = false;
     }
@@ -64,15 +68,32 @@ class Fila {
     procurar() {
         return new Promise(resolve => {
             this.resolver = resolve;
-            this.relogio = setInterval(() => this.desafiar(), 400);
-            this.ocupar(1);
+            this.relogio = setInterval(() => {
+                if (this.espera >= ENTRAR_NA_RESERVA) this.usarReserva();
+                this.desafiar();
+            }, 400);
+            if (SO_RESERVA) this.usarReserva();
+            else this.ocupar(1);
         });
     }
 
     cancelar() {
         if (this.acabou) return;
         this.parar();
+        this.largar();
+    }
+
+    /** Desliga tudo, incluindo a ligação ao adversário. */
+    largar() {
         destruirPeer(this.peer);
+        this.reserva?.sair();
+    }
+
+    /** Procura também pela reserva. Quem está nas duas aparece uma vez em cada, mas só joga uma. */
+    usarReserva() {
+        if (this.reserva || this.acabou) return;
+        this.reserva = new Reserva(conn => this.acabou ? conn.close() : this.ligar(conn, 'reserva'));
+        this.reserva.entrar().catch(() => {}); // sem reserva, fica o PeerJS ou o bot
     }
 
     parar(escolhida) {
@@ -80,23 +101,28 @@ class Fila {
         clearInterval(this.relogio);
         clearInterval(this.revisao);
         clearTimeout(this.limite);
+        clearTimeout(this.limiteServidor);
         for (const ligacao of [...this.ligacoes.keys()]) if (ligacao !== escolhida) ligacao.sair();
         this.ligacoes.clear();
     }
 
     ocupar(lugar) {
         if (this.acabou) return;
+        clearTimeout(this.limiteServidor);
         if (lugar > LUGARES_FILA) return this.recomecar();
         const peer = this.peer = criarPeer(`${PREFIXO}fila-${lugar}`);
         const atual = () => peer === this.peer && !this.acabou;
+        this.limiteServidor = setTimeout(() => { if (atual()) this.falhouServidor(); }, TEMPO_SERVIDOR);
         peer.on('open', () => {
             if (!atual()) return;
+            clearTimeout(this.limiteServidor);
+            this.semServidor = false;
             this.lugar = lugar;
             this.verAnteriores();
             this.revisao = setInterval(() => this.verAnteriores(), REVER_LUGARES);
         });
         peer.on('connection', conn => atual() ? this.ligar(conn, null) : conn.close());
-        peer.on('disconnected', () => { if (atual() && this.lugar) this.recomecar(); });
+        peer.on('disconnected', () => { if (atual() && this.lugar) this.falhouServidor(); });
         peer.on('error', erro => {
             if (!atual()) return;
             if (erro.type === 'unavailable-id') return this.ocupar(lugar + 1);
@@ -105,19 +131,29 @@ class Fila {
                 for (const [ligacao, o] of this.ligacoes) if (o.lugar === vazio && !o.rival) ligacao.terminar('falhou');
                 return;
             }
-            this.recomecar();
+            this.falhouServidor();
         });
     }
 
-    /** Perdeu-se o servidor ou não há lugares: tenta outra vez, sem perder o tempo já esperado. */
+    falhouServidor() {
+        this.semServidor = true;
+        this.recomecar();
+    }
+
+    /** Sem servidor ou sem lugares: vai para a reserva e continua a tentar, sem perder o tempo já esperado. */
     recomecar() {
         const antigo = this.peer;
-        this.peer = this.lugar = this.trancada = null;
+        this.peer = this.lugar = null;
         clearInterval(this.revisao);
-        clearTimeout(this.limite);
-        for (const ligacao of [...this.ligacoes.keys()]) ligacao.sair();
-        this.ligacoes.clear();
+        clearTimeout(this.limiteServidor);
+        for (const [ligacao, o] of [...this.ligacoes]) {
+            if (o.lugar === 'reserva') continue;
+            this.ligacoes.delete(ligacao);
+            if (this.trancada === ligacao) this.destrancar();
+            ligacao.sair();
+        }
         destruirPeer(antigo);
+        this.usarReserva();
         setTimeout(() => this.ocupar(1), 3000);
     }
 
@@ -131,7 +167,7 @@ class Fila {
     }
 
     ligar(conn, lugar) {
-        const ola = l => l.enviar({ ...this.saudacao(), espera: this.espera });
+        const ola = l => l.enviar({ ...this.saudacao(), id: this.id, espera: this.espera });
         const ligacao = new Ligacao(conn, {
             aoAbrir: ola,
             aoReceber: (dados, l) => this.acabou ? l.aoMensagem?.(dados) : this.receber(dados, l),
@@ -148,6 +184,7 @@ class Fila {
         const outro = this.ligacoes.get(ligacao);
         if (!outro) return;
         if (dados.tipo === 'ola') {
+            outro.id = String(dados.id).slice(0, 20);
             outro.rival = rivalDe(dados);
             outro.desde = Date.now() - (inteiro(dados.espera, 0, PROCURA_MAXIMA) ? dados.espera : 0);
         }
@@ -166,11 +203,11 @@ class Fila {
         return combinam({ pontos: this.eu, espera: this.espera + folga }, { pontos: rival.pontos, espera: Date.now() - desde + folga });
     }
 
-    /** Desafia o mais próximo em pontos. Só desafia quem se ligou, para não se desafiarem um ao outro. */
+    /** Desafia o mais próximo em pontos. Só um dos dois desafia, para não o fazerem ao mesmo tempo. */
     desafiar() {
         if (this.trancada) return;
         const distancia = o => Math.abs(o.rival.pontos - this.eu);
-        const [melhor] = [...this.ligacoes].filter(([, o]) => o.lugar && o.rival && this.serve(o)).sort(([, a], [, b]) => distancia(a) - distancia(b));
+        const [melhor] = [...this.ligacoes].filter(([, o]) => o.rival && this.id > o.id && this.serve(o)).sort(([, a], [, b]) => distancia(a) - distancia(b));
         if (!melhor) return;
         const [ligacao] = melhor;
         this.trancada = ligacao;
@@ -185,7 +222,8 @@ class Fila {
 
     concluir(ligacao, { rival }, anfitriao) {
         this.parar(ligacao);
-        this.peer.disconnect(); // liberta o lugar; a ligação ao adversário continua
+        this.peer?.disconnect(); // liberta o lugar; a ligação ao adversário continua
+        this.reserva?.deixarDeProcurar();
         this.resolver({ ligacao, anfitriao, rival });
     }
 }

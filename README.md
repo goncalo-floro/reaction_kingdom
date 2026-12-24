@@ -33,7 +33,7 @@ Depois abre http://localhost:5500. Para parar: `docker compose down`.
 
 ## Como funciona o online
 
-Os browsers ligam-se diretamente por WebRTC, com o [PeerJS](https://peerjs.com). O servidor público e gratuito do PeerJS só os ajuda a encontrarem-se, por isso não há servidor próprio nem contas. Numa sala, quem a cria recebe o progresso de todos e reenvia-o; se sair, a sala fecha. Os pontos do rank ficam guardados só no browser de cada jogador. Algumas redes, como as de escolas e empresas, podem bloquear a ligação.
+Os browsers ligam-se diretamente por WebRTC, com o [PeerJS](https://peerjs.com). O servidor público e gratuito do PeerJS só os ajuda a encontrarem-se, por isso não há servidor próprio nem contas. No rank, se esse servidor falhar ou se ao fim de 15 segundos ainda não houver adversário, a procura passa também pelo [Trystero](https://github.com/dmotz/trystero), que usa vários servidores públicos (Nostr). Para experimentar só essa reserva, abre `ranked.html?reserva` nos dois lados. Numa sala, quem a cria recebe o progresso de todos e reenvia-o; se sair, a sala fecha. Os pontos do rank ficam guardados só no browser de cada jogador. Algumas redes, como as de escolas e empresas, podem bloquear a ligação.
 
 Para usar um servidor teu, define `window.PEER_OPCOES` com as [opções do PeerJS](https://peerjs.com/docs/#peer-options) antes de carregar os scripts da página.
 
