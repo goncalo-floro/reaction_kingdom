@@ -9,6 +9,11 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "public")
 PEER = os.environ.get("PEER")
+# Para dois browsers do mesmo computador se ligarem sem servidores de fora. No Safari de teste não há como o fazer.
+OPTIONS = {
+    "chromium": {"args": ["--disable-features=WebRtcHideLocalIpsWithMdns"]},
+    "firefox": {"firefox_user_prefs": {"media.peerconnection.ice.obfuscate_host_addresses": False, "media.peerconnection.ice.loopback": True}},
+}
 PAGES = ["index", "instructions", "play", "online", "ranked", "singleplayer", "splitscreen-setup", "splitscreen"]
 SIZES = [(320, 640), (390, 844), (844, 390), (1366, 768)]
 LANGS = {"pt-PT": "Jogar", "en-US": "Play", "es-ES": "Jugar", "fr-FR": "Jouer", "de-DE": "Spielen"}
@@ -118,14 +123,14 @@ def run(playwright, name):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}/"
-    browser = getattr(playwright, name).launch()
+    browser = getattr(playwright, name).launch(**OPTIONS.get(name, {}))
     errors = []
     try:
         check_pages(browser, url, errors)
         check_games(browser, url, errors)
         assert not errors, errors
         print(f"OK {name} {browser.version} em {sys.platform}", flush=True)
-        if PEER:
+        if PEER and name in OPTIONS:
             check_online(browser, url, errors)
             assert not errors, errors
             print(f"OK online em {name}", flush=True)
