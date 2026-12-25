@@ -12,7 +12,7 @@ let contagem = null;
 let partida = null; // { rival, eu, ligacao, anfitriao, decidida, ... }
 
 const quadro = new Quadro($('quadro-jogo'));
-const avisoDescida = seguidas => seguidas === 0 ? '' : `Tens ${seguidas === 1 ? '1 derrota seguida' : `${seguidas} derrotas seguidas`}. À terceira deixas de ser Grandmaster.`;
+const avisoDescida = seguidas => seguidas === 0 ? '' : tr('Tens {n} derrota seguida. À terceira deixas de ser Grandmaster.|Tens {n} derrotas seguidas. À terceira deixas de ser Grandmaster.', { n: seguidas });
 const comSinal = n => n > 0 ? `+${n}` : String(n).replace('-', '−');
 
 function mostrar(ecra) {
@@ -27,8 +27,8 @@ function mostrarPerfil() {
     $('batota').hidden = !batota;
     $('risco').textContent = avisoDescida(seguidas);
     for (const el of document.querySelectorAll('[data-pontos]')) el.textContent = pontos;
-    for (const el of document.querySelectorAll('[data-titulo]')) el.textContent = titulo(pontos);
-    $('historico').textContent = `${vitorias} ${vitorias === 1 ? 'vitória' : 'vitórias'}, ${derrotas} ${derrotas === 1 ? 'derrota' : 'derrotas'}`;
+    for (const el of document.querySelectorAll('[data-titulo]')) el.textContent = tr(titulo(pontos));
+    $('historico').textContent = `${tr('{n} vitória|{n} vitórias', { n: vitorias })}, ${tr('{n} derrota|{n} derrotas', { n: derrotas })}`;
 }
 
 // ---------- procurar adversário ----------
@@ -37,7 +37,7 @@ function saudacao() {
 }
 
 function rivalDe(dados) {
-    const nome = limparNome(dados.nome, 'Adversário');
+    const nome = limparNome(dados.nome, tr('Adversário'));
     if (pontosImpossiveis(dados.pontos)) return { nome, pontos: 0, batota: true };
     return { nome, pontos: inteiro(dados.pontos, PONTOS_MINIMOS, PONTOS_MAXIMOS) ? dados.pontos : PONTOS_INICIAIS };
 }
@@ -59,7 +59,7 @@ function mostrarProcura(esta) {
     escrever('procura-texto', texto);
     escrever('procura-seguir', aSeguir);
     escrever('procura-espreita', espreita);
-    escrever('procura-rede', esta.semServidor ? 'O servidor principal não responde. Estamos a procurar pela reserva.' : '');
+    escrever('procura-rede', esta.semServidor ? tr('O servidor principal não responde. Estamos a procurar pela reserva.') : '');
     const percentagem = pontos => `${pontos / PONTOS_MAXIMOS * 100}%`;
     $('regua-faixa').style.left = percentagem(de);
     $('regua-faixa').style.right = percentagem(PONTOS_MAXIMOS - ate);
@@ -119,8 +119,8 @@ function contraJogador({ ligacao, anfitriao, rival }) {
     };
     ligacao.aoPerder = motivo => {
         if (esta !== partida || esta.decidida) return;
-        if (motivo === 'sair' && esta.comecou) return decidir(true, `${esta.rival.nome} desistiu.`);
-        anular(esta.comecou ? 'A ligação caiu, por isso esta partida não conta.' : 'O adversário saiu antes de começar.');
+        if (motivo === 'sair' && esta.comecou) return decidir(true, tr('{nome} desistiu.', { nome: esta.rival.nome }));
+        anular(esta.comecou ? tr('A ligação caiu, por isso esta partida não conta.') : tr('O adversário saiu antes de começar.'));
     };
     carregarImagens().then(() => {
         prontos.eu = true;
@@ -130,7 +130,7 @@ function contraJogador({ ligacao, anfitriao, rival }) {
 }
 
 function contraBot(bot) {
-    const esta = novaPartida({ nome: bot.nome, pontos: bot.pontos });
+    const esta = novaPartida({ nome: tr(bot.nome), pontos: bot.pontos });
     carregarImagens().then(() => { if (esta === partida) contar(() => jogarBot(esta, bot)); });
 }
 
@@ -152,13 +152,13 @@ function contar(aoComecar) {
     jogador.preparar();
     quadro.limpar();
     const { nome, pontos, batota } = esta.rival;
-    $('contra').textContent = batota ? `${nome}, 0 pontos (apanhado a fazer batota)` : `${nome}, ${titulo(pontos)}, ${pontos} pontos`;
+    $('contra').textContent = batota ? tr('{nome}, 0 pontos (apanhado a fazer batota)', { nome }) : tr('{nome}, {titulo}, {pontos} pontos', { nome, titulo: tr(titulo(pontos)), pontos });
     mostrar('jogo');
     atualizarQuadro();
-    jogador.estado('waiting', `Começa em ${restante}`);
+    jogador.estado('waiting', tr('Começa em {s}', { s: restante }));
     contagem = setInterval(() => {
         restante--;
-        if (restante > 0) return jogador.estado('waiting', `Começa em ${restante}`);
+        if (restante > 0) return jogador.estado('waiting', tr('Começa em {s}', { s: restante }));
         clearInterval(contagem);
         esta.comecou = true;
         guardar('rankedPendente', { pontos: esta.rival.pontos }); // sair a meio conta como derrota
@@ -216,15 +216,15 @@ function decidir(venci, nota = '') {
     const eraMestre = lerPerfil().pontos === PONTOS_MAXIMOS;
     const diferenca = registarPartida(rival.pontos, venci);
     const { pontos, seguidas } = lerPerfil();
-    const situacao = j => j.tempo !== null ? formatarTempo(j.tempo) : `Ronda ${j.ronda}/${TOTAL_RONDAS}`;
+    const situacao = j => j.tempo !== null ? formatarTempo(j.tempo) : tr('Ronda {r}', { r: `${j.ronda}/${TOTAL_RONDAS}` });
     $('emblema').className = `icon i-${venci ? 'louro' : 'partido'}`;
-    $('titulo-resultados').textContent = venci ? 'Vitória!' : 'Derrota';
-    $('nota').textContent = nota || (venci ? `Acabaste antes de ${rival.nome}.` : `${rival.nome} acabou primeiro.`);
+    $('titulo-resultados').textContent = venci ? tr('Vitória!') : tr('Derrota');
+    $('nota').textContent = nota || (venci ? tr('Acabaste antes de {nome}.', { nome: rival.nome }) : tr('{nome} acabou primeiro.', { nome: rival.nome }));
     $('diferenca').textContent = comSinal(diferenca);
     $('diferenca').className = venci ? 'up' : 'down';
     $('mestre').textContent = pontos === PONTOS_MAXIMOS
-        ? (!eraMestre ? 'Chegaste ao máximo. És Grandmaster do jogo!' : venci ? 'És Grandmaster do jogo. Já tens a pontuação máxima.' : avisoDescida(seguidas))
-        : eraMestre ? 'Três derrotas seguidas: deixaste de ser Grandmaster.' : '';
+        ? (!eraMestre ? tr('Chegaste ao máximo. És Grandmaster do jogo!') : venci ? tr('És Grandmaster do jogo. Já tens a pontuação máxima.') : avisoDescida(seguidas))
+        : eraMestre ? tr('Três derrotas seguidas: deixaste de ser Grandmaster.') : '';
     $('meu-tempo').textContent = situacao(eu);
     $('rival-nome').textContent = rival.nome;
     $('rival-tempo').textContent = situacao(rival);
@@ -276,7 +276,7 @@ apagarPontosAntigos();
 const pendente = ler('rankedPendente');
 if (pendente && Number.isInteger(pendente.pontos)) {
     const perdidos = registarPartida(pendente.pontos, false);
-    $('aviso').textContent = `Saíste a meio da última partida, por isso contou como derrota (${comSinal(perdidos)} pontos).`;
+    $('aviso').textContent = tr('Saíste a meio da última partida, por isso contou como derrota ({pontos} pontos).', { pontos: comSinal(perdidos) });
 }
 mostrarPerfil();
 $('nome').value = lerTexto('onlineName') || '';

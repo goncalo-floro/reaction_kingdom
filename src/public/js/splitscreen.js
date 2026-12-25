@@ -6,7 +6,7 @@ function sair() {
 
 const jogadores = [1, 2].map(n => {
     const painel = document.getElementById(`player${n}`);
-    const nome = lerTexto(`player${n}Name`) || `Jogador ${n}`;
+    const nome = lerTexto(`player${n}Name`) || tr(`Jogador ${n}`);
     painel.querySelector('[data-nome]').textContent = nome;
     return new Jogador(painel, TECLAS[`jogador${n}`], resultado => {
         guardar(`player${n}Results`, { name: nome, ...resultado });

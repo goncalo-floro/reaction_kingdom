@@ -19,6 +19,10 @@ Jogo medieval de reflexos e raciocínio rápido. O objetivo é responder correta
 | Lobo | W | ↓ |
 | Aldeão | Espaço | Enter |
 
+## Línguas
+
+O jogo aparece na língua do browser: português, inglês, espanhol, francês ou alemão. Também se pode escolher no fundo da página. Noutras línguas aparece em inglês e, no Chrome e no Edge do computador, é traduzido pelo próprio browser. Os textos escrevem-se em português e as traduções estão em `js/textos.js`.
+
 ## Como correr
 
 O jogo é HTML, CSS e JavaScript, sem build. Podes abrir `src/public/index.html` no browser ou usar o Docker:
@@ -44,6 +48,7 @@ src/public/
   *.html          páginas
   css/style.css   estilo de todo o jogo
   js/game.js      regras e motor, partilhados pelos dois modos
+  js/textos.js    traduções; js/i18n.js escolhe a língua
   js/*.js         o que é próprio de cada página
   assets/         personagens, cenário e música
 tests/            testes das regras

@@ -9,6 +9,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/icons.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/textos.js"></script>
+    <script src="js/i18n.js"></script>
 </head>
 <body>
     <div class="torch left"></div>
@@ -86,6 +88,7 @@
         </main>
 
         <footer class="site-footer">
+            <select data-lang></select>
             <p>Tudo se resume ao tempo</p>
             <p class="credits">Ícones de <a href="https://game-icons.net">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
         </footer>
@@ -114,6 +117,7 @@
         </div>
     </main>
 
+    <script>I18N.start();</script>
     <script src="js/vendor/peerjs.min.js"></script>
     <script src="js/game.js"></script>
     <script src="js/rede.js"></script>

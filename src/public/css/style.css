@@ -49,6 +49,8 @@ h1:focus { outline: none; box-shadow: none; }
 .site-header nav a[aria-current] { color: var(--gold-light); font-weight: 700; border-color: var(--gold-light); }
 .site-footer { margin-top: 3rem; text-align: center; color: var(--on-stone-soft); font-style: italic; }
 .site-footer a { color: inherit; }
+.site-footer select { font: inherit; font-size: 1rem; font-style: normal; color: var(--on-stone-soft); background: #183a3c; border: 1px solid; border-radius: 6px; padding: .4rem .5rem; margin-bottom: 1rem; min-height: 40px; }
+.translating body { visibility: hidden; }
 .credits { font-size: .9rem; margin-top: .3rem; }
 .lead { color: var(--on-stone); max-width: 60ch; margin-top: .4rem; }
 .section { margin-top: 2.5rem; }

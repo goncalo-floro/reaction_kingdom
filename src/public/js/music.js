@@ -25,8 +25,8 @@
     const botao = document.querySelector('[data-music]');
     function mostrar() {
         botao.setAttribute('aria-pressed', String(ligada));
-        botao.setAttribute('aria-label', 'Música');
-        botao.title = ligada ? 'Desligar a música' : 'Ligar a música';
+        botao.setAttribute('aria-label', tr('Música'));
+        botao.title = ligada ? tr('Desligar a música') : tr('Ligar a música');
     }
 
     // Os browsers só deixam tocar depois de a pessoa interagir com a página.

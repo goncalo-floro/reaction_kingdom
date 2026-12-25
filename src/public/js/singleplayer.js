@@ -23,10 +23,10 @@ function mostrarRecordes(resultado) {
     const novo = { time: resultado.time, errors: resultado.attempts - resultado.correct };
     const melhores = [...anteriores, novo].sort((a, b) => a.time - b.time).slice(0, MAX_RECORDES);
     guardar('singlePlayerBest', melhores);
-    document.getElementById('titulo-resultados').textContent = melhores[0] === novo ? 'Novo recorde!' : 'Resultados';
+    document.getElementById('titulo-resultados').textContent = melhores[0] === novo ? tr('Novo recorde!') : tr('Resultados');
     document.getElementById('recordes').replaceChildren(...melhores.map(r => {
         const linha = elemento('li', r === novo ? 'current' : '');
-        linha.append(elemento('strong', '', formatarTempo(r.time)), elemento('span', '', r.errors === 1 ? '1 erro' : `${r.errors} erros`));
+        linha.append(elemento('strong', '', formatarTempo(r.time)), elemento('span', '', tr('{n} erro|{n} erros', { n: r.errors })));
         return linha;
     }));
 }

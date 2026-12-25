@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+globalThis.tr = require('../src/public/js/i18n.js').tr;
 const { TOTAL_RONDAS } = Object.assign(globalThis, { TOTAL_RONDAS: 10 });
 const guardado = {};
 globalThis.ler = chave => guardado[chave] ?? null;

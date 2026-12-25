@@ -130,7 +130,7 @@ class Jogador {
             botao.type = 'button';
             img.src = imagem(p, PERSONAGENS[p].original);
             img.alt = '';
-            botao.append(img, elemento('span', 'answer-name', PERSONAGENS[p].nome), elemento('kbd', '', teclaDe[p]));
+            botao.append(img, elemento('span', 'answer-name', tr(PERSONAGENS[p].nome)), elemento('kbd', '', tr(teclaDe[p])));
             botao.addEventListener('click', () => this.responder(p));
             this.botoes[p] = botao;
             return botao;
@@ -168,7 +168,7 @@ class Jogador {
         this.ativo = true;
         this.relogio = setInterval(() => this.mostrarTempo(Date.now() - this.inicio), 100);
         this.mostrarTempo(0);
-        this.estado('playing', 'A jogar');
+        this.estado('playing', tr('A jogar'));
         this.novaRonda();
     }
 
@@ -182,7 +182,7 @@ class Jogador {
             const legenda = elemento('figcaption');
             img.src = imagem(personagem, cor);
             img.alt = '';
-            legenda.append(elemento('strong', '', PERSONAGENS[personagem].nome), elemento('span', '', `Cor: ${cor}`));
+            legenda.append(elemento('strong', '', tr(PERSONAGENS[personagem].nome)), elemento('span', '', tr('Cor: {cor}', { cor: tr(cor) })));
             figura.append(img, legenda);
             return figura;
         }));
@@ -217,16 +217,16 @@ class Jogador {
     iniciarCooldown() {
         let restante = COOLDOWN_SEGUNDOS;
         this.emCooldown = true;
-        this.estado('waiting', `Espera ${restante}`);
+        this.estado('waiting', tr('Espera {s}', { s: restante }));
         for (const botao of Object.values(this.botoes)) botao.disabled = true;
         this.contagem = setInterval(() => {
             restante--;
-            if (restante > 0) return this.estado('waiting', `Espera ${restante}`);
+            if (restante > 0) return this.estado('waiting', tr('Espera {s}', { s: restante }));
             clearInterval(this.contagem);
             this.emCooldown = false;
             this.escolha = null;
             this.limparBotoes();
-            this.estado('playing', 'A jogar');
+            this.estado('playing', tr('A jogar'));
         }, 1000);
     }
 
@@ -235,7 +235,7 @@ class Jogador {
         this.ativo = false;
         clearInterval(this.relogio);
         this.mostrarTempo(tempo);
-        this.estado('finished', 'Terminou');
+        this.estado('finished', tr('Terminou'));
         for (const botao of Object.values(this.botoes)) botao.disabled = true;
         this.aoTerminar({
             time: tempo,

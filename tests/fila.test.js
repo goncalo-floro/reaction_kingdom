@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+globalThis.tr = require('../src/public/js/i18n.js').tr;
 Object.assign(globalThis, { PONTOS_MAXIMOS: 1000, PONTOS_MINIMOS: 0 });
 const { alcance, combinam, faltaParaCombinar, descreverProcura } = require('../src/public/js/fila.js');
 const j = (pontos, segundos) => ({ nome: 'Rui', pontos, espera: segundos * 1000 });

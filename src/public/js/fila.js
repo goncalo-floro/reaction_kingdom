@@ -30,21 +30,21 @@ function descreverProcura(pontos, espera, outros = []) {
     const todos = de === PONTOS_MINIMOS && ate === PONTOS_MAXIMOS;
     const segundos = ms => Math.max(1, Math.ceil(ms / 1000));
 
-    let texto = `Primeiro, alguém do teu nível: até ${diferenca} pontos de diferença.`;
-    if (todos) texto = 'Agora serve qualquer adversário, com os pontos que tiver.';
-    else if (espera >= TEMPO_ALARGAR) texto = `Ninguém tão próximo. Alargámos para ${diferenca} pontos de diferença.`;
+    let texto = tr('Primeiro, alguém do teu nível: até {d} pontos de diferença.', { d: diferenca });
+    if (todos) texto = tr('Agora serve qualquer adversário, com os pontos que tiver.');
+    else if (espera >= TEMPO_ALARGAR) texto = tr('Ninguém tão próximo. Alargámos para {d} pontos de diferença.', { d: diferenca });
 
     const aSeguir = todos
-        ? `Se ninguém aparecer, entra um bot daqui a ${segundos(PROCURA_MAXIMA - espera)} s.`
-        : `Alarga daqui a ${segundos(TEMPO_ALARGAR - espera % TEMPO_ALARGAR)} s.`;
+        ? tr('Se ninguém aparecer, entra um bot daqui a {s} s.', { s: segundos(PROCURA_MAXIMA - espera) })
+        : tr('Alarga daqui a {s} s.', { s: segundos(TEMPO_ALARGAR - espera % TEMPO_ALARGAR) });
 
     const proximo = outros
         .map(outro => ({ ...outro, falta: faltaParaCombinar({ pontos, espera }, outro) }))
         .filter(outro => outro.falta) // sem os que já podem jogar e os que não chegam a tempo
         .sort((a, b) => a.falta - b.falta)[0];
-    const espreita = proximo ? `${proximo.nome}, com ${proximo.pontos} pontos, também está à espera. Se não aparecer ninguém mais próximo, jogam daqui a ${segundos(proximo.falta)} s.` : '';
+    const espreita = proximo ? tr('{nome}, com {pontos} pontos, também está à espera. Se não aparecer ninguém mais próximo, jogam daqui a {s} s.', { nome: proximo.nome, pontos: proximo.pontos, s: segundos(proximo.falta) }) : '';
 
-    return { de, ate, faixa: todos ? 'Todos os jogadores' : `De ${de} a ${ate} pontos`, texto, aSeguir, espreita };
+    return { de, ate, faixa: todos ? tr('Todos os jogadores') : tr('De {de} a {ate} pontos', { de, ate }), texto, aSeguir, espreita };
 }
 
 class Fila {

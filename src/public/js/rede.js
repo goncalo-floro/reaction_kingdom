@@ -19,7 +19,7 @@ const inteiro = (valor, min, max) => Number.isInteger(valor) && valor >= min && 
 const limparNome = (nome, reserva) => String(nome ?? '').trim().slice(0, TAMANHO_NOME) || reserva;
 
 function lerMeuNome(campo) {
-    const nome = limparNome(campo.value, 'Jogador');
+    const nome = limparNome(campo.value, tr('Jogador'));
     guardarTexto('onlineName', nome);
     return nome;
 }

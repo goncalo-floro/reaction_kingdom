@@ -53,14 +53,14 @@ function voltarAoInicio(texto = '') {
 }
 
 const MENSAGENS_ERRO = {
-    'peer-unavailable': 'Não encontrei essa sala. Confirma o código, ou pede um novo.',
-    'browser-incompatible': 'Este browser não permite jogar online. Experimenta outro.'
+    'peer-unavailable': tr('Não encontrei essa sala. Confirma o código, ou pede um novo.'),
+    'browser-incompatible': tr('Este browser não permite jogar online. Experimenta outro.')
 };
-const SEM_SERVIDOR = 'Não consegui ligar ao servidor. Verifica a internet e tenta outra vez.';
+const SEM_SERVIDOR = tr('Não consegui ligar ao servidor. Verifica a internet e tenta outra vez.');
 
 function criarSala(tentativas = 3) {
     desligar();
-    ocupado(true, 'A criar a sala…');
+    ocupado(true, tr('A criar a sala…'));
     const nome = lerMeuNome($('nome'));
     const codigo = novoCodigo();
     const este = peer = criarPeer(PREFIXO + codigo);
@@ -91,9 +91,9 @@ function criarSala(tentativas = 3) {
 
 function entrarNaSala() {
     const codigo = limparCodigo($('codigo-sala').value);
-    if (codigo.length !== TAMANHO_CODIGO) return aviso(`O código tem ${TAMANHO_CODIGO} letras ou números.`);
+    if (codigo.length !== TAMANHO_CODIGO) return aviso(tr('O código tem {c} letras ou números.', { c: TAMANHO_CODIGO }));
     desligar();
-    ocupado(true, 'A entrar na sala…');
+    ocupado(true, tr('A entrar na sala…'));
     const nome = lerMeuNome($('nome'));
     const este = peer = criarPeer();
     este.on('open', () => {
@@ -103,7 +103,7 @@ function entrarNaSala() {
             aoReceber: receberDoCentro,
             aoFechar: motivo => {
                 if (este !== peer) return;
-                if (motivo === 'falhou') return voltarAoInicio('Não consegui ligar-me à sala. Algumas redes, como as de escolas e empresas, bloqueiam estas ligações.');
+                if (motivo === 'falhou') return voltarAoInicio(tr('Não consegui ligar-me à sala. Algumas redes, como as de escolas e empresas, bloqueiam estas ligações.'));
                 salaFechou();
             }
         });
@@ -114,7 +114,7 @@ function entrarNaSala() {
 }
 
 function salaFechou() {
-    const texto = 'A sala fechou, porque quem a criou saiu.';
+    const texto = tr('A sala fechou, porque quem a criou saiu.');
     if ($('resultados').hidden) return voltarAoInicio(texto);
     $('estado-sala').textContent = texto; // deixa ver a classificação
 }
@@ -137,7 +137,7 @@ function receberConvidado(conn) {
                 }
                 id = String(proximoId++);
                 ligacoes.set(id, ligacao);
-                sala.jogadores.push(novoJogador(id, limparNome(dados.nome, 'Jogador')));
+                sala.jogadores.push(novoJogador(id, limparNome(dados.nome, tr('Jogador'))));
                 publicar();
             } else if (id !== null && dados.partida === sala.partida) {
                 if (dados.tipo === 'progresso') atualizar(id, dados.ronda, dados.erros);
@@ -193,7 +193,7 @@ function publicar() {
 
 // ---------- convidado ----------
 function receberDoCentro(dados) {
-    if (dados.tipo === 'cheia') return voltarAoInicio(`Essa sala já tem ${MAX_JOGADORES} jogadores.`);
+    if (dados.tipo === 'cheia') return voltarAoInicio(tr('Essa sala já tem {max} jogadores.', { max: MAX_JOGADORES }));
     if (dados.tipo === 'comecar' && sala) return contar();
     if (dados.tipo !== 'sala' || !Array.isArray(dados.sala?.jogadores)) return;
     const primeira = !sala;
@@ -203,7 +203,7 @@ function receberDoCentro(dados) {
         partida: dados.sala.partida,
         jogadores: dados.sala.jogadores.slice(0, 2 * MAX_JOGADORES).map(j => ({
             id: String(j.id),
-            nome: limparNome(j.nome, 'Jogador'),
+            nome: limparNome(j.nome, tr('Jogador')),
             ronda: inteiro(j.ronda, 1, TOTAL_RONDAS) ? j.ronda : 1,
             erros: inteiro(j.erros, 0, 1e6) ? j.erros : 0,
             tempo: Number.isFinite(j.tempo) ? j.tempo : null,
@@ -246,10 +246,10 @@ function contar() {
     quadros.forEach(q => q.limpar());
     mostrar('jogo');
     mostrarSala();
-    jogador.estado('waiting', `Começa em ${restante}`);
+    jogador.estado('waiting', tr('Começa em {s}', { s: restante }));
     contagem = setInterval(() => {
         restante--;
-        if (restante > 0) return jogador.estado('waiting', `Começa em ${restante}`);
+        if (restante > 0) return jogador.estado('waiting', tr('Começa em {s}', { s: restante }));
         clearInterval(contagem);
         jogador.comecar();
     }, 1000);
@@ -260,16 +260,19 @@ function mostrarSala() {
     if (!sala) return;
     const presentes = quemEsta();
     $('presentes').replaceChildren(...presentes.map((j, i) => {
-        const linha = elemento('li', j.id === meuId ? 'me' : '', j.nome);
-        if (i === 0) linha.append(elemento('span', '', 'criou a sala'));
+        const linha = elemento('li', j.id === meuId ? 'me' : '');
+        const quem = elemento('b', '', j.nome);
+        quem.translate = false;
+        linha.append(quem);
+        if (i === 0) linha.append(elemento('span', '', tr('criou a sala')));
         return linha;
     }));
-    $('quantos').textContent = `${presentes.length} de ${MAX_JOGADORES} jogadores`;
+    $('quantos').textContent = tr('{k} de {max} jogadores', { k: presentes.length, max: MAX_JOGADORES });
     for (const el of document.querySelectorAll('.host-only')) el.hidden = !anfitriao;
     $('comecar').disabled = presentes.length < 2;
     $('estado-espera').textContent = anfitriao
-        ? (presentes.length < 2 ? 'Envia o link. Podes começar quando entrar mais alguém.' : 'Podes começar, ou esperar por mais jogadores.')
-        : sala.aJogar ? 'Há uma partida a decorrer. Entras na próxima.' : 'À espera que quem criou a sala comece a partida.';
+        ? (presentes.length < 2 ? tr('Envia o link. Podes começar quando entrar mais alguém.') : tr('Podes começar, ou esperar por mais jogadores.'))
+        : sala.aJogar ? tr('Há uma partida a decorrer. Entras na próxima.') : tr('À espera que quem criou a sala comece a partida.');
 
     const emJogo = sala.jogadores.filter(j => j.participa);
     quadros[$('resultados').hidden ? 0 : 1].mostrar(emJogo, meuId);
@@ -278,12 +281,12 @@ function mostrarSala() {
     const lugar = ordenar(emJogo).findIndex(j => j.id === meuId) + 1;
     const porAcabar = emJogo.filter(j => j.tempo === null && !j.saiu).length;
     $('emblema').className = `icon i-${lugar === 1 ? 'louro' : 'estandarte'}`;
-    $('titulo-resultados').textContent = lugar === 1 ? 'Vitória!' : `Ficaste em ${lugar}.º lugar`;
-    $('por-acabar').textContent = porAcabar === 0 ? 'Todos terminaram.' : porAcabar === 1 ? 'Falta 1 jogador terminar.' : `Faltam ${porAcabar} jogadores terminar.`;
+    $('titulo-resultados').textContent = lugar === 1 ? tr('Vitória!') : tr('Ficaste em {lugar}.º lugar', { lugar });
+    $('por-acabar').textContent = porAcabar === 0 ? tr('Todos terminaram.') : tr('Falta {n} jogador terminar.|Faltam {n} jogadores terminar.', { n: porAcabar });
     $('nova-partida').disabled = presentes.length < 2;
     $('estado-sala').textContent = anfitriao
-        ? (presentes.length < 2 ? 'Os outros jogadores saíram.' : porAcabar ? 'Se começares já outra partida, esta acaba para quem ainda está a jogar.' : '')
-        : 'Quem criou a sala pode começar outra partida.';
+        ? (presentes.length < 2 ? tr('Os outros jogadores saíram.') : porAcabar ? tr('Se começares já outra partida, esta acaba para quem ainda está a jogar.') : '')
+        : tr('Quem criou a sala pode começar outra partida.');
 }
 
 // ---------- botões ----------
@@ -300,10 +303,10 @@ $('nova-partida').addEventListener('click', comecarPartida);
 $('copiar').addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText($('link').value);
-        $('copiado').textContent = 'Link copiado. Envia-o aos teus amigos.';
+        $('copiado').textContent = tr('Link copiado. Envia-o aos teus amigos.');
     } catch {
         $('link').select();
-        $('copiado').textContent = 'Copia o link que está selecionado.';
+        $('copiado').textContent = tr('Copia o link que está selecionado.');
     }
 });
 window.addEventListener('pagehide', desligar);
@@ -316,6 +319,6 @@ $('nome').value = lerTexto('onlineName') || '';
 const convite = limparCodigo(new URLSearchParams(window.location.search).get('sala') || '');
 if (convite) {
     $('codigo-sala').value = convite;
-    aviso('Tens um convite. Escreve o teu nome e carrega em Entrar.');
+    aviso(tr('Tens um convite. Escreve o teu nome e carrega em Entrar.'));
 }
 $('nome').focus();

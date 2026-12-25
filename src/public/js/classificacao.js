@@ -37,6 +37,7 @@ class Quadro {
             texto: elemento('span', 'where'),
             erros: elemento('span', 'errors')
         };
+        partes.nome.translate = false;
         partes.barra.max = TOTAL_RONDAS;
         linha.append(...Object.values(partes));
         return { linha, partes };
@@ -59,12 +60,12 @@ class Quadro {
             linha.classList.toggle('me', j.id === meuId);
             linha.classList.toggle('done', acabou);
             linha.classList.toggle('gone', Boolean(j.saiu) && !acabou);
-            partes.lugar.textContent = `${i + 1}.º`;
+            partes.lugar.textContent = tr('{lugar}.º', { lugar: i + 1 });
             partes.nome.textContent = j.nome;
             partes.barra.value = acabou ? TOTAL_RONDAS : j.ronda - 1;
-            partes.barra.setAttribute('aria-label', `Progresso de ${j.nome}`);
-            partes.texto.textContent = acabou ? formatarTempo(j.tempo) : j.saiu ? 'Saiu' : `${j.ronda}/${TOTAL_RONDAS}`;
-            partes.erros.textContent = j.erros === 1 ? '1 erro' : `${j.erros} erros`;
+            partes.barra.setAttribute('aria-label', tr('Progresso de {nome}', { nome: j.nome }));
+            partes.texto.textContent = acabou ? formatarTempo(j.tempo) : j.saiu ? tr('Saiu') : `${j.ronda}/${TOTAL_RONDAS}`;
+            partes.erros.textContent = tr('{n} erro|{n} erros', { n: j.erros });
             if (this.lista.children[i] !== linha) this.lista.insertBefore(linha, this.lista.children[i] || null);
         });
         this.animar(ordem, antes);
