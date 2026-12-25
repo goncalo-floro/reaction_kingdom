@@ -28,6 +28,27 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/online_a_serio.py ${{ matrix.papel }} ${{ github.run_id }}-${{ github.run_attempt }}
 
+  rank:
+    name: Rank, ${{ matrix.nome }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, nome: Lisboa, rival: Porto}
+          - {os: windows-latest, nome: Porto, rival: Lisboa}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/rank_a_serio.py ${{ matrix.nome }} ${{ matrix.rival }}
+
   tradutor:
     name: Tradutor do Chrome
     runs-on: windows-latest
