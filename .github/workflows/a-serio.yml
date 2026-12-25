@@ -1,0 +1,43 @@
+name: A sério
+
+# No site verdadeiro: uma sala entre dois computadores, e o tradutor do Chrome. Depende de serviços de fora.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  sala:
+    name: Sala, ${{ matrix.papel }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, papel: anfitriao}
+          - {os: windows-latest, papel: convidado}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/online_a_serio.py ${{ matrix.papel }} ${{ github.run_id }}-${{ github.run_attempt }}
+
+  tradutor:
+    name: Tradutor do Chrome
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install playwright
+      - run: python tests/tradutor.py "C:\Program Files\Google\Chrome\Application\chrome.exe"

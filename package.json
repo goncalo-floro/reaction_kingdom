@@ -7,7 +7,7 @@
     "start": "docker compose up -d --build",
     "stop": "docker compose down",
     "logs": "docker compose logs -f",
-    "test": "node --test"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": ["game", "reaction"],
   "license": "MIT"

@@ -60,6 +60,8 @@ tests/            testes das regras
 npm test
 ```
 
+O GitHub Actions corre também `tests/browser.py`, que joga em Chrome, Firefox e Safari, sozinho e online entre dois browsers. A tarefa **A sério** corre só à mão: junta dois computadores numa sala do site verdadeiro e experimenta o tradutor do Chrome.
+
 ## Créditos
 
 PeerJS, com licença MIT (em `src/public/js/vendor/`). Ícones de [game-icons.net](https://game-icons.net) (Lorc, Delapouite e outros), com licença [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Os tipos de letra Cinzel e Alegreya usam a licença SIL OFL (em `src/public/fonts/`).
