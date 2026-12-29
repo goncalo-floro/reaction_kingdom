@@ -275,6 +275,8 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .court { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.2rem, 2.4vw, 2.6rem); margin: 0 -1.25rem; padding: 0 1rem clamp(1rem, 4vh, 2.4rem); }
 .court::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 32%; background: linear-gradient(rgba(6, 20, 22, .85), rgba(6, 20, 22, 0) 14%), repeating-linear-gradient(90deg, transparent 0 148px, rgba(0, 0, 0, .28) 148px 151px), repeating-linear-gradient(transparent 0 38px, rgba(0, 0, 0, .28) 38px 41px), linear-gradient(#4b6263, #20393b); border-top: 4px solid #7d9793; }
 .court img { flex: 0 1 auto; min-width: 0; height: clamp(120px, 36vh, 340px); max-width: 19%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; filter: drop-shadow(0 7px 5px rgba(0, 0, 0, .5)); animation: breathe 2.6s ease-in-out infinite; }
+/* A vassoura alarga a imagem da bruxa: precisa de mais lugar para ficar do tamanho dos outros */
+.court img:nth-child(3) { max-width: 30%; flex-shrink: 0; margin-inline: -1.5%; }
 .court img:nth-child(2) { animation-delay: -.7s; } .court img:nth-child(3) { animation-delay: -1.5s; } .court img:nth-child(4) { animation-delay: -.3s; } .court img:nth-child(5) { animation-delay: -2s; }
 @keyframes breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.025, .965); } }
 .home .site-footer { margin: 0 -1.25rem; padding: 1.2rem 1rem 1.4rem; background: #16292b; }
@@ -350,7 +352,6 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .site-header nav a { padding: .3rem .35rem .25rem; font-size: 1.02rem; }
     .court img { height: clamp(90px, 21vh, 190px); }
     .court { gap: .1rem; padding-inline: .3rem; } .court img { max-width: 21%; }
-    /* A vassoura alarga a imagem da bruxa: sem isto, ela ficava em miniatura */
     .court img:nth-child(3) { max-width: none; flex: none; margin-inline: -.9rem; height: clamp(76px, 17vh, 150px); }
     .btn.big { width: 100%; }
     .scene { height: 124px; }
