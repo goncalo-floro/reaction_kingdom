@@ -352,7 +352,7 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .site-header nav a { padding: .3rem .35rem .25rem; font-size: 1.02rem; }
     .court img { height: clamp(90px, 21vh, 190px); }
     .court { gap: .1rem; padding-inline: .3rem; } .court img { max-width: 21%; }
-    .court img:nth-child(3) { max-width: none; flex: none; margin-inline: -.9rem; height: clamp(76px, 17vh, 150px); }
+    .court img:nth-child(3) { max-width: none; flex: none; margin-inline: -.9rem; height: min(clamp(90px, 21vh, 190px), 38vw); }
     .btn.big { width: 100%; }
     .scene { height: 124px; }
     .panel > progress { height: 12px; }
