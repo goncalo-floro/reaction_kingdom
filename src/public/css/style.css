@@ -86,11 +86,7 @@ h2 .icon { margin-right: .25rem; }
 .character img { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .45)); }
 .character figcaption { display: flex; gap: .1rem .6rem; flex-wrap: wrap; justify-content: center; white-space: nowrap; color: var(--ink); background: rgba(255, 250, 240, .94); border-radius: 6px; padding: .1rem .8rem; line-height: 1.35; }
 
-.hero .stage { height: clamp(210px, 42vw, 400px); padding: 0 3% 4%; gap: 1.5%; }
-.hero .stage img { height: 58%; min-width: 0; object-fit: contain; object-position: bottom; }
-.hero .stage img { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .45)); }
 .hero-text { text-align: center; margin-top: 1.5rem; }
-.hero h1 { font-size: clamp(2.1rem, 7vw, 4rem); text-align: center; margin-bottom: 1.2rem; }
 .hero-text p { margin: .4rem auto 1.4rem; font-size: 1.25rem; max-width: 46ch; color: var(--on-stone); }
 .hero-text .actions { justify-content: center; }
 
@@ -267,6 +263,52 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 .player-card dt { color: var(--ink-soft); }
 .player-card dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* ---------- Entrada: a corte toda à espera ---------- */
+.home { max-width: none; min-height: 100dvh; display: flex; flex-direction: column; padding: 1rem 1.25rem 0; overflow: hidden; }
+.home .site-header { width: 100%; max-width: 1040px; margin-inline: auto; margin-bottom: 0; }
+.home main { flex: 1; display: flex; }
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.home .hero h1 { font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; margin-bottom: 1rem; color: transparent; background: linear-gradient(#fff3c4 15%, #f0c75e 48%, #b07a22 78%, #e9bd55); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 3px 0 #4a2f0a) drop-shadow(0 9px 12px rgba(0, 0, 0, .55)); }
+.hero .hero-text { margin-top: clamp(1.2rem, 6vh, 4rem); }
+.btn.big { font-size: 1.4rem; padding: .85rem 2.6rem; }
+/* O chão de pedra, e as cinco personagens de pé em cima dele */
+.court { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.2rem, 2.4vw, 2.6rem); margin: 0 -1.25rem; padding: 0 1rem clamp(1rem, 4vh, 2.4rem); }
+.court::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 32%; background: linear-gradient(rgba(6, 20, 22, .85), rgba(6, 20, 22, 0) 14%), repeating-linear-gradient(90deg, transparent 0 148px, rgba(0, 0, 0, .28) 148px 151px), repeating-linear-gradient(transparent 0 38px, rgba(0, 0, 0, .28) 38px 41px), linear-gradient(#4b6263, #20393b); border-top: 4px solid #7d9793; }
+.court img { flex: 0 1 auto; min-width: 0; height: clamp(120px, 36vh, 340px); max-width: 19%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; filter: drop-shadow(0 7px 5px rgba(0, 0, 0, .5)); animation: breathe 2.6s ease-in-out infinite; }
+.court img:nth-child(2) { animation-delay: -.7s; } .court img:nth-child(3) { animation-delay: -1.5s; } .court img:nth-child(4) { animation-delay: -.3s; } .court img:nth-child(5) { animation-delay: -2s; }
+@keyframes breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.025, .965); } }
+.home .site-footer { margin: 0 -1.25rem; padding: 1.2rem 1rem 1.4rem; background: #16292b; }
+
+/* ---------- Modos: quem joga vê-se logo ---------- */
+.scene { display: flex; justify-content: center; align-items: flex-end; gap: 4%; height: 150px; margin: -.1rem 0 .2rem; padding: 0 1rem .6rem; background: linear-gradient(transparent 60%, rgba(6, 22, 24, .6)), #2f6f6d url(../assets/backgrounds/background1.jpg) center 78% / cover; border: 3px solid #4b2d16; border-radius: 4px; box-shadow: inset 0 0 26px rgba(0, 0, 0, .5); overflow: hidden; }
+.scene img { height: 88%; min-width: 0; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .5)); transition: transform .22s cubic-bezier(.3, 1.8, .5, 1); }
+.scene img:nth-child(even) { transform: scaleX(-1); }
+.scene:has(img:nth-child(4)) img { height: 66%; } .scene:has(img:nth-child(4)) { gap: 1%; }
+.card.mode:hover .scene img { transform: translateY(-7px) rotate(-2deg); } .card.mode:hover .scene img:nth-child(even) { transform: scaleX(-1) translateY(-7px) rotate(-2deg); }
+.card.mode .btn { transition: filter .15s; } .card.mode ul { font-size: 1.02rem; }
+
+/* ---------- O jogo reage ---------- */
+/* Uma joia por ronda, em vez de uma barra corrida */
+.panel > progress { height: 16px; border: 0; border-radius: 0; background: rgba(0, 0, 0, .5); -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0) 0 0 / 10% 100%; mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0) 0 0 / 10% 100%; }
+.panel > progress::-webkit-progress-value { background: linear-gradient(rgba(255, 255, 255, .5), transparent 45%, rgba(0, 0, 0, .25)), var(--bar, var(--gold-light)); transition: width .25s cubic-bezier(.3, 1.4, .5, 1); }
+.panel > progress::-moz-progress-bar { background: linear-gradient(rgba(255, 255, 255, .5), transparent 45%, rgba(0, 0, 0, .25)), var(--bar, var(--gold-light)); }
+/* Entram depressa e já visíveis, para não roubar tempo a quem responde */
+.panel .character { animation: land .2s cubic-bezier(.2, 1.5, .5, 1); transform-origin: 50% 100%; }
+@keyframes land { from { transform: translateY(-16px) scale(.97, 1.05); } }
+.panel .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.panel:has(.answer.correct) .stage::after { background: radial-gradient(ellipse at 50% 60%, transparent 35%, rgba(90, 230, 130, .55)); animation: flash .5s ease-out; }
+.panel:has(.answer.correct) .character { animation: cheer .42s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cheer { 30% { transform: translateY(-14px) scale(.97, 1.04); } 62% { transform: scale(1.04, .95); } }
+[data-estado=waiting] .stage { animation: shake .36s; } [data-estado=waiting] .stage::after { opacity: 1; background: radial-gradient(ellipse, transparent 30%, rgba(150, 20, 14, .62)); }
+@keyframes shake { 15%, 55% { translate: -8px 0; } 35%, 75% { translate: 7px 0; } 90% { translate: -3px 0; } }
+[data-estado=waiting] .characters { filter: grayscale(.75) brightness(.7); }
+.answer { transition: translate .08s; } .answer:active:not(:disabled) { translate: 0 4px; }
+.answer.correct { animation: wave .42s ease-out; transform-origin: 50% 0; } @keyframes wave { 25% { rotate: -4deg; } 55% { rotate: 3deg; } 80% { rotate: -1.5deg; } }
+@media (hover: hover) { .answer:hover:not(:disabled, .correct, .incorrect) img { transform: translateY(-3px) scale(1.05); } .answer img { transition: transform .12s; } }
+.results:not([hidden]) .crest, .winner-line .icon { animation: arrive .6s cubic-bezier(.2, 1.6, .4, 1); } @keyframes arrive { from { transform: scale(.3) rotate(-18deg); opacity: 0; } }
+.records li.current { animation: arrive-line .5s .25s ease-out both; } @keyframes arrive-line { from { translate: -14px 0; opacity: 0; } }
+
 /* ---------- Tochas nas margens, só quando há espaço ---------- */
 .torch { display: none; pointer-events: none; }
 @media (min-width: 1300px) {
@@ -300,9 +342,19 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .answer { font-size: min(.85rem, 3.4vw); }
     .panel .characters { gap: .3rem; }
     .panel .character { flex: 1 1 0; }
-    .site-header { padding-inline: 1.7rem; justify-content: center; }
-    .site-header nav a { padding-inline: .4rem; }
-    .site-header nav { order: 1; width: 100%; justify-content: center; }
+    /* Uma viga baixa: o nome e a música em cima, as páginas em baixo */
+    .site-header { padding: .3rem 1.6rem; gap: 0 .6rem; margin-bottom: 1.2rem; }
+    .logo { font-size: 1.15rem; }
+    .site-header .music { width: 40px; height: 40px; font-size: 1.1rem; }
+    .site-header nav { order: 1; width: 100%; justify-content: space-between; gap: 0; }
+    .site-header nav a { padding: .3rem .35rem .25rem; font-size: 1.02rem; }
+    .court img { height: clamp(90px, 21vh, 190px); }
+    .court { gap: .1rem; padding-inline: .3rem; } .court img { max-width: 21%; }
+    /* A vassoura alarga a imagem da bruxa: sem isto, ela ficava em miniatura */
+    .court img:nth-child(3) { max-width: none; flex: none; margin-inline: -.9rem; height: clamp(76px, 17vh, 150px); }
+    .btn.big { width: 100%; }
+    .scene { height: 124px; }
+    .panel > progress { height: 12px; }
     .answers { gap: .3rem; }
     .hud { gap: .2rem .8rem; }
     .hud dd { font-size: 1.05rem; }
@@ -329,6 +381,8 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
 /* Telemóvel sem teclado: as teclas só ocupam espaço */
 @media (hover: none) and (pointer: coarse) { .answer kbd { display: none; } }
 @media (max-height: 560px) {
+    .home .hero h1 { font-size: 2.4rem; margin-bottom: .4rem; } .hero .hero-text { margin-top: .8rem; } .court img { height: 110px; }
+    .panel > progress { height: 7px; }
     .game { gap: .3rem; padding-block: .3rem; min-height: 300px; }
     .game .btn.small, .game .music { padding-block: .1rem; }
     .game .music { width: 32px; height: 32px; font-size: 1rem; }
@@ -355,4 +409,4 @@ progress::-moz-progress-bar { background: var(--bar, var(--gold-light)); }
     .split .answer img { height: 34px; }
     [data-estado=playing] .state { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, #ampulheta { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, #ampulheta { transition: none !important; animation: none !important; } }
